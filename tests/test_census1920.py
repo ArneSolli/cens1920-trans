@@ -120,6 +120,44 @@ class TestCensus1920(unittest.TestCase):
             self.assertEqual(g_sheet.estimated_sammendrag_columns, 2)
             self.assertEqual(g_spread.layout_hint, "landskap_oppslag")
 
+    def test_generate_template_from_images(self) -> None:
+        import json
+        import tempfile
+        from types import SimpleNamespace
+        from pathlib import Path
+        from py_scripts.census1920.templates import generate_template_from_images
+
+        fake_tmpl = {
+            "meta": {
+                "id": "demo_skjema",
+                "niva": "demo_skjema",
+                "omrade": "by",
+                "skjemanavn": "Demo",
+                "versjon": "2.0",
+                "fysiske_oppslag": ["standard"],
+            },
+            "prompt_reglar": ["Returner KUN gyldig JSON."],
+            "oppslag": {
+                "standard": {
+                    "beskrivelse": "Demo",
+                    "output_mal": {"sidetype": "skjema", "ekskluder": False, "oppslag": "standard", "data": {"navn": None}},
+                }
+            },
+        }
+
+        class FakeClient:
+            def chat(self, **kwargs):
+                return SimpleNamespace(text=json.dumps(fake_tmpl))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            img = p / "sample.jpg"
+            img.write_bytes(b"fakejpg")
+            out = p / "demo.json"
+            res = generate_template_from_images(FakeClient(), [img], template_id="demo_skjema", niva="demo_skjema", omrade="by", out_path=out)
+            self.assertEqual(res["meta"]["id"], "demo_skjema")
+            self.assertTrue(out.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

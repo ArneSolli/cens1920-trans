@@ -21,6 +21,7 @@ from py_scripts.census1920.taxonomy import (
 from py_scripts.census1920.templates import (
     build_transcription_prompts,
     extract_json_object,
+    generate_template_from_images,
     load_template,
     validate_template_dict,
     validate_transcription_output,
@@ -481,6 +482,26 @@ def cmd_test_samples(args: argparse.Namespace) -> int:
     return 0 if failures == 0 else 1
 
 
+def cmd_generate_template(args: argparse.Namespace) -> int:
+    client = create_client(args.provider, model=args.model)
+    tmpl = generate_template_from_images(
+        client,
+        args.images,
+        template_id=args.id,
+        niva=args.niva or args.id,
+        omrade=args.omrade,
+        skjemanavn=args.skjemanavn,
+        oppslag_names=args.oppslag,
+        extra_instructions=args.instructions,
+        out_path=args.out,
+    )
+    if args.out is not None:
+        print(f"Genererte og validerte template '{tmpl['meta']['id']}' -> {args.out}")
+    else:
+        print(json.dumps(tmpl, ensure_ascii=False, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     from py_scripts.census1920.batch import add_batch_arguments, cmd_batch
     from py_scripts.census1920.consensus import add_consensus_arguments, cmd_consensus
@@ -604,6 +625,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     add_eval_fasit_arguments(p_ef)
     p_ef.set_defaults(func=cmd_eval_fasit)
+
+    p_gt = sub.add_parser(
+        "generate-template",
+        help="Generer ein v2.0 JSON-template frå eitt eller fleire JPG-bilete via Google Gemini (standard: gemini-4-hydrogen).",
+    )
+    p_gt.add_argument("images", nargs="+", type=Path, help="Sti til eitt eller fleire JPG-bilete av skjemaet.")
+    p_gt.add_argument("--id", required=True, help="Template-ID (t.d. 03husliste_by).")
+    p_gt.add_argument("--niva", default=None, help="Nivåkode (standard: same som --id).")
+    p_gt.add_argument("--omrade", default="felles", choices=["by", "land", "felles"])
+    p_gt.add_argument("--skjemanavn", default=None, help="Lesbart namn på skjemaet.")
+    p_gt.add_argument("--oppslag", nargs="*", default=None, help="Namn på fysiske oppslag (t.d. side_1 side_2).")
+    p_gt.add_argument("--provider", default="google", choices=list(VALID_PROVIDERS))
+    p_gt.add_argument("--model", default="gemini-4-hydrogen", help="Modellnamn (standard: gemini-4-hydrogen).")
+    p_gt.add_argument("--instructions", default=None, help="Valfrie ekstra instruksjonar til modellen.")
+    p_gt.add_argument("--out", type=Path, default=None, help="Lagre ferdig JSON-template til fil.")
+    p_gt.set_defaults(func=cmd_generate_template)
 
     return parser
 

@@ -167,3 +167,106 @@ def validate_transcription_output(
             errors.append(f"Manglar data-felt: {', '.join(missing_keys)}")
 
     return errors
+
+
+def build_template_generation_prompts(
+    *,
+    template_id: str,
+    niva: str,
+    omrade: str,
+    skjemanavn: str,
+    oppslag_names: list[str],
+    extra_instructions: str | None = None,
+) -> tuple[str, str]:
+    """Bygg (system_prompt, user_prompt) for å generere ein v2.0 JSON-template frå skjemabilete."""
+    system_prompt = (
+        "Du er ein arkiv- og skjemaekspert for Folketellinga 1920 i Norge. "
+        "Oppgåva di er å analysere skanna JPG-bilete av eit skjema og generere ein komplett, "
+        "strengt gyldig v2.0 JSON-template som kan brukast til automatisk transkribering.\n"
+        "Returner KUN gyldig JSON utan tekst eller markdown utanfor JSON-objektet."
+    )
+    skeleton = {
+        "meta": {
+            "id": template_id,
+            "niva": niva,
+            "omrade": omrade,
+            "skjemanr": None,
+            "skjemanavn": skjemanavn,
+            "versjon": "2.0",
+            "fysiske_oppslag": oppslag_names,
+        },
+        "prompt_reglar": [
+            "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+            "Bruk null for tomme felt.",
+            "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null.",
+        ],
+        "oppslag": {
+            op: {
+                "beskrivelse": f"Skildring av {op}.",
+                "output_mal": {
+                    "sidetype": "skjema",
+                    "ekskluder": False,
+                    "oppslag": op,
+                    "data": {},
+                    "merknader": None,
+                },
+            }
+            for op in oppslag_names
+        },
+    }
+    user_prompt = (
+        f"Analyser dei vedlagde skjemabileta ({len(oppslag_names)} oppslag: {', '.join(oppslag_names)}) "
+        "og fyll ut alle felt på skjemaet med norske snake_case-feltnamn, lister av rader der det er tabellar, "
+        "og tydelege prompt_reglar.\n"
+        + (f"\nEkstra instruksjonar: {extra_instructions}\n" if extra_instructions else "")
+        + "\nBruk eksakt denne toppstrukturen:\n"
+        + json.dumps(skeleton, ensure_ascii=False, indent=2)
+    )
+    return system_prompt, user_prompt
+
+
+def generate_template_from_images(
+    client: Any,
+    images: list[Path],
+    *,
+    template_id: str,
+    niva: str,
+    omrade: str = "felles",
+    skjemanavn: str | None = None,
+    oppslag_names: list[str] | None = None,
+    extra_instructions: str | None = None,
+    out_path: Path | None = None,
+) -> dict[str, Any]:
+    """Generer og valider ein v2.0 JSON-template frå eitt eller fleire skjemabilete via LLM/VLM."""
+    if not images:
+        raise ValueError("Minst eitt JPG-bilete må oppgjevast.")
+    for img in images:
+        if not img.is_file():
+            raise FileNotFoundError(f"Fann ikkje bilete: {img}")
+
+    oppslag = oppslag_names or (["standard"] if len(images) == 1 else [f"oppslag_{i+1}" for i in range(len(images))])
+    sys_p, usr_p = build_template_generation_prompts(
+        template_id=template_id,
+        niva=niva,
+        omrade=omrade,
+        skjemanavn=skjemanavn or template_id,
+        oppslag_names=oppslag,
+        extra_instructions=extra_instructions,
+    )
+    resp = client.chat(
+        messages=[
+            {"role": "system", "content": sys_p},
+            {"role": "user", "content": usr_p},
+        ],
+        images=images,
+        temperature=0.0,
+        max_tokens=4096,
+    )
+    tmpl = extract_json_object(resp.text)
+    errs = validate_template_dict(tmpl)
+    if errs:
+        raise ValueError(f"Generert template feila validering: {'; '.join(errs)}")
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(tmpl, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return tmpl
