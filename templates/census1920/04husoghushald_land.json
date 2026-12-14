@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "id": "04husoghushald_land",
+    "niva": "04husoghushald",
+    "omrade": "land",
+    "skjemanr": 4,
+    "skjemanavn": "Hus- og husholdningsliste (herred/land)",
+    "versjon": "2.0",
+    "fysiske_oppslag": ["oppslag_4_1", "oppslag_2_3"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Skjema 4 er eit A3-ark bretta til 4 sider og skanna i to oppslag: oppslag_4_1 (side 4 til venstre: Husholdning nr. 5 + Tilleggsopgave for almindelige gårdsbruk; side 1 til høgre: framside) og oppslag_2_3 (side 2–3: Husholdning nr. 1, 2, 3 og 4).",
+    "I Finnmark kan 'Gårds nr.' og 'Bruks nr.' vere stempla/overstrokne som 'matr. nr.' og 'løpe nr.' – legg dei i gards_eller_matr_nr og bruks_eller_lope_nr og set nummer_type til 'matr_lope'.",
+    "Ta berre med husholdningar og bygningsrader som faktisk er utfylte. Dersom Husholdning nr. 5 er tom, set husholdning_5 til null.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "oppslag_4_1": {
+      "beskrivelse": "A3-oppslag side 4 (venstre: Husholdning nr. 5 + Tilleggsopgave for almindelige gårdsbruk) og side 1 (høgre: framside Skjema 4).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "oppslag_4_1",
+        "data": {
+          "side_1": {
+            "liste_nr": null,
+            "herred": null,
+            "tellingskrets_nr": null,
+            "nummer_type": "gards_bruks",
+            "gards_eller_matr_nr": null,
+            "bruks_eller_lope_nr": null,
+            "bostedets_navn": null,
+            "antall_hus_med_beboelsesrum": null,
+            "antall_etasjer_i_hovedbygningen": null,
+            "antall_saerskilte_husholdninger": null,
+            "samlet_antall_beboelsesrum": null,
+            "samlet_bosatt_pa_stedet": null,
+            "samlet_tilstede_natt_til_1_des": null
+          },
+          "side_4": {
+            "husholdning_5": {
+              "eier_eller_leieforhold": null,
+              "antall_kjokkener": null,
+              "almindelige_beboelsesvaerelser": null,
+              "pikevaerelser_alkover": null,
+              "sommerbeboelsesvaerelser": null,
+              "ialt_beboelsesvaerelser": null,
+              "bosatt": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+              "tilstede": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+              "personseddel_nr": null
+            },
+            "tilleggsoppgave_bygninger": [
+              {
+                "bygningstype": null,
+                "antall_etasjer": null,
+                "antall_kjokkener": null,
+                "antall_beboelsesvaerelser": null,
+                "brukes_av_husholdning_nr": null,
+                "antall_personer_natt_til_1_des": null,
+                "anmerkninger": null
+              }
+            ],
+            "bygninger_tilsammen": {
+              "antall_etasjer": null,
+              "antall_kjokkener": null,
+              "antall_beboelsesvaerelser": null,
+              "antall_personer_natt_til_1_des": null
+            }
+          }
+        },
+        "merknader": null
+      }
+    },
+    "oppslag_2_3": {
+      "beskrivelse": "A3-oppslag side 2+3: Husholdning nr. 1 og 2 (venstre side), Husholdning nr. 3 og 4 (høgre side).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "oppslag_2_3",
+        "data": {
+          "husholdninger": [
+            {
+              "husholdning_nr": null,
+              "eier_eller_leieforhold": null,
+              "antall_kjokkener": null,
+              "almindelige_beboelsesvaerelser": null,
+              "pikevaerelser_alkover": null,
+              "sommerbeboelsesvaerelser": null,
+              "ialt_beboelsesvaerelser": null,
+              "bosatt": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+              "tilstede": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+              "personseddel_nr": null,
+              "margnotat": null
+            }
+          ]
+        },
+        "merknader": null
+      }
+    }
+  }
+}

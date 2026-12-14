@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cens1920-trans"
+version = "0.2.0"
+description = "Klassifisering, 3-av-4 parallell VLM-transkribering, samrøyst og batch-konvertering for Folketellinga 1920."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+vision = [
+    "pillow>=10.0.0",
+]
+sdk = [
+    "openai>=1.50.0",
+    "google-genai>=1.0.0",
+    "python-dotenv>=1.0.1",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+all = [
+    "py-scripts[vision,sdk,dev]",
+]
+
+[project.scripts]
+census1920 = "py_scripts.census1920.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

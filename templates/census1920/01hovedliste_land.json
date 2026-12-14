@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "id": "01hovedliste_land",
+    "niva": "01hovedliste",
+    "omrade": "land",
+    "skjemanr": 6,
+    "skjemanavn": "Hovedliste (herred/land)",
+    "versjon": "2.0",
+    "fysiske_oppslag": ["side_1", "side_2_3", "side_4"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Bruk null for tomme felt. Ikkje ta med tomme tabellrader.",
+    "Dersom tal er overstroke og retta (vanleg på hovedlister), oppgi den gjeldande/retta verdien i hovedfeltet og noter opphavleg tal i merknad.",
+    "På side 2+3: venstre side (side 2) held fram kretslista (15–40 + Sum), høgre side (side 3) har 'Folketal i herredets forskjellige sogn' og 'Oplysninger om andre inndelinger'.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "side_1": {
+      "beskrivelse": "Side 1 av Skjema 6 Hovedliste (herred): herred, prestegjeld og tabell 'Folketal i de enkelte tellingskretser' (krets 1–14).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_1",
+        "data": {
+          "herred": null,
+          "prestegjeld": null,
+          "tellingskretser": [
+            {
+              "krets_nr": null,
+              "navn_eller_grenser": null,
+              "tellerens_navn": null,
+              "fast_bosatt": null,
+              "tilstedevaerende": null,
+              "merknad": null
+            }
+          ],
+          "overfores_fast_bosatt": null,
+          "overfores_tilstedevaerende": null
+        },
+        "merknader": null
+      }
+    },
+    "side_2_3": {
+      "beskrivelse": "Dobbeltside 2+3 av Skjema 6 Hovedliste (herred): krets 15–40 + Sum (venstre), sogn og andre inndelinger (høgre).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_2_3",
+        "data": {
+          "overfort_fast_bosatt": null,
+          "overfort_tilstedevaerende": null,
+          "tellingskretser_forts": [
+            {
+              "krets_nr": null,
+              "navn_eller_grenser": null,
+              "tellerens_navn": null,
+              "fast_bosatt": null,
+              "tilstedevaerende": null,
+              "merknad": null
+            }
+          ],
+          "sum_fast_bosatt": null,
+          "sum_tilstedevaerende": null,
+          "sogn": [
+            {
+              "type": null,
+              "sognets_navn": null,
+              "tellingskretsenes_nr": null,
+              "fast_bosatt": null,
+              "tilstedevaerende": null,
+              "merknad": null
+            }
+          ],
+          "herredets_samlede_fast_bosatt": null,
+          "herredets_samlede_tilstedevaerende": null,
+          "andre_inndelinger": [
+            {
+              "inndeling": null,
+              "navn": null,
+              "tellingskretsenes_nr": null,
+              "fast_bosatt": null,
+              "tilstedevaerende": null
+            }
+          ]
+        },
+        "merknader": null
+      }
+    },
+    "side_4": {
+      "beskrivelse": "Side 4 av Skjema 6 Hovedliste (herred): 'Yderligere oplysninger og anmerkninger', Tellingsstyret i herred, stad, dato og underskrifter.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_4",
+        "data": {
+          "yderligere_oplysninger_og_anmerkninger": null,
+          "tellingsstyret_i_herred": null,
+          "sted": null,
+          "dato": null,
+          "underskrifter": []
+        },
+        "merknader": null
+      }
+    }
+  }
+}

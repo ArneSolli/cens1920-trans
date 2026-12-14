@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "id": "03husliste_by",
+    "niva": "03husliste",
+    "omrade": "by",
+    "skjemanr": 3,
+    "skjemanavn": "Husliste (by)",
+    "versjon": "2.0",
+    "fysiske_oppslag": ["oppslag_4_1", "oppslag_2_3"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Skjema 3 er eit A3-ark bretta til 4 sider og skanna i to oppslag: oppslag_4_1 (side 4 til venstre, side 1 til høgre) og oppslag_2_3 (side 2 og 3).",
+    "På side 4 seksjon C skal berre dei faktisk understreka alternativa takast med: 1. plassering ('Eneste bygning på eiendommen' / 'Forgård' / 'Sidebygning' / 'Bakgård'), 2. byggemateriale ('Murhus' / 'trehus'), 3. bygningstype ('Kun beboelseshus' / 'Beboelses- og forretningsgård' / 'Kun forretningsgård' / 'Fabrikkbygning').",
+    "Bruk null for tomme felt og ikkje inkluder tomme leiligheitsrader.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "oppslag_4_1": {
+      "beskrivelse": "A3-oppslag side 4 (venstre: B Forretningslokaler + C Bygningen) og side 1 (høgre: framside Skjema 3 Husliste).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "oppslag_4_1",
+        "data": {
+          "side_1": {
+            "husliste_nr": null,
+            "by": null,
+            "tellingskrets_nr": null,
+            "gate_navn": null,
+            "gate_nr": null,
+            "eier": null,
+            "eiers_adresse": null
+          },
+          "side_4": {
+            "forretningslokaler": {
+              "kontorlokaler": {"med_beboelse": null, "uten_beboelse": null},
+              "butikklokaler": {"med_beboelse": null, "uten_beboelse": null},
+              "fabrikklokaler": {"med_beboelse": null, "uten_beboelse": null},
+              "andre_verkstedslokaler": {"med_beboelse": null, "uten_beboelse": null},
+              "lagerrum": {"med_beboelse": null, "uten_beboelse": null},
+              "andre_lokaler_beskrivelse": null,
+              "andre_lokaler": {"med_beboelse": null, "uten_beboelse": null},
+              "tilsammen": {"med_beboelse": null, "uten_beboelse": null}
+            },
+            "bygningen": {
+              "plassering": null,
+              "byggemateriale": null,
+              "bygningstype": null,
+              "annet": null
+            }
+          }
+        },
+        "merknader": null
+      }
+    },
+    "oppslag_2_3": {
+      "beskrivelse": "A3-oppslag side 2+3: A. Opgave over beboelsesleiligheter og beboere, pluss tal på leiligheiter og etasjar nedst til høgre.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "oppslag_2_3",
+        "data": {
+          "leiligheter": [
+            {
+              "leilighet_nr": null,
+              "beliggenhet": null,
+              "antall_bosatte": null,
+              "antall_tilstede": null,
+              "er_ledig": false
+            }
+          ],
+          "tilsammen_bosatte": null,
+          "tilsammen_tilstede": null,
+          "antall_beboelsesleiligheter": null,
+          "herav_kvistleiligheter": null,
+          "herav_kjellerleiligheter": null,
+          "antall_etasjer": null
+        },
+        "merknader": null
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Virtuelt miljø
+.venv/
+venv/
+
+# Hemmelege nøklar og lokal konfigurasjon
+.env
+.env.local
+
+# Lokale køyredata (referansebileta i data/schema_samples/ blir haldne i Git)
+data/downloads/
+data/test_runs/
+data/batch_runs/
+tmp/

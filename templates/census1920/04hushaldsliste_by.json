@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "id": "04hushaldsliste_by",
+    "niva": "04hushaldsliste",
+    "omrade": "by",
+    "skjemanr": 2,
+    "skjemanavn": "Husholdningsliste (by)",
+    "versjon": "2.0",
+    "fysiske_oppslag": ["oppslag_4_1", "oppslag_2_3"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Skjema 2 er eit A3-ark bretta til 4 sider og skanna i to oppslag: oppslag_4_1 (side 4 Bihusholdning nr. 2 til venstre, side 1 framside til høgre) og oppslag_2_3 (side 2 Hovedhusholdning til venstre, side 3 Bihusholdning nr. 1 til høgre).",
+    "Dersom Bihusholdning nr. 1 eller nr. 2 er heilt tom (eller overstroken), set bihusholdning-objektet til null.",
+    "Bruk null for alle tomme felt. Ta gjerne med eventuelle margnotat (t.d. yrke øvst i hjørnet) i merknader.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "oppslag_4_1": {
+      "beskrivelse": "A3-oppslag side 4 (venstre: Bihusholdning nr. 2) og side 1 (høgre: framside Skjema 2 Husholdningsliste).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "oppslag_4_1",
+        "data": {
+          "side_1": {
+            "husliste_nr": null,
+            "leilighet_nr": null,
+            "by": null,
+            "tellingskrets_nr": null,
+            "gate_navn": null,
+            "gate_nr": null,
+            "bygningsdel": null,
+            "oppgang": null,
+            "etasje_kjeller_kvist": null,
+            "antall_husholdninger": null,
+            "samlet_bosatt": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+            "samlet_tilstede": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null}
+          },
+          "bihusholdning_2": {
+            "almindelige_vaerelser": {"etasjer": null, "kjeller": null, "kvist": null},
+            "pikevaerelser": {"etasjer": null, "kjeller": null, "kvist": null},
+            "sma_beboelsesrum": {"etasjer": null, "kjeller": null, "kvist": null},
+            "ialt_beboelsesrum": {"etasjer": null, "kjeller": null, "kvist": null},
+            "husleie_pr_maned_kr": null,
+            "gratis_eller_underpris": null,
+            "husleie_omfatter_annet": null,
+            "bosatt": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+            "tilstede": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+            "personseddel_nr": null
+          }
+        },
+        "merknader": null
+      }
+    },
+    "oppslag_2_3": {
+      "beskrivelse": "A3-oppslag side 2 (venstre: Hovedhusholdningen – Boligopgave for hele leiligheten) og side 3 (høgre: Bihusholdning nr. 1).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "oppslag_2_3",
+        "data": {
+          "hovedhusholdning": {
+            "almindelige_vaerelser": {"etasjer": null, "kjeller": null, "kvist": null},
+            "pikevaerelser": {"etasjer": null, "kjeller": null, "kvist": null},
+            "sma_beboelsesrum": {"etasjer": null, "kjeller": null, "kvist": null},
+            "ialt_beboelsesrum": {"etasjer": null, "kjeller": null, "kvist": null},
+            "kjokken": null,
+            "bad": null,
+            "husleie_pr_maned_kr": null,
+            "eier_eller_underpris": null,
+            "husleie_omfatter_annet": null,
+            "bosatt": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+            "tilstede": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+            "personseddel_nr": null
+          },
+          "bihusholdning_1": {
+            "almindelige_vaerelser": {"etasjer": null, "kjeller": null, "kvist": null},
+            "pikevaerelser": {"etasjer": null, "kjeller": null, "kvist": null},
+            "sma_beboelsesrum": {"etasjer": null, "kjeller": null, "kvist": null},
+            "ialt_beboelsesrum": {"etasjer": null, "kjeller": null, "kvist": null},
+            "husleie_pr_maned_kr": null,
+            "gratis_eller_underpris": null,
+            "husleie_omfatter_annet": null,
+            "bosatt": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+            "tilstede": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+            "personseddel_nr": null
+          }
+        },
+        "merknader": null
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "id": "02kretsliste_land",
+    "niva": "02kretsliste",
+    "omrade": "land",
+    "skjemanr": 5,
+    "skjemanavn": "Kretsliste over folketallet (herred/land)",
+    "versjon": "2.0",
+    "fysiske_oppslag": ["side_1", "side_2_3", "side_4"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Bruk null for tomme felt. Ikkje ta med tomme tabellrader.",
+    "På side 2+3 står fire kolonneblokker (1–25, 26–50, 51–75, 76–100). Les alle utfylte rader i stigande rekkjefølgje.",
+    "Gårds- og bruksnummer (eller matr.nr./løpenr. i Finnmark) skal lesast nøyaktig slik dei står (t.d. '16-1' eller '3/12a'). Løys opp gjentakingsteikn ('Do' / '\"') til verdien over.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "side_1": {
+      "beskrivelse": "Framside av Skjema 5 Kretsliste (herred): tellingskrets nr., herred, prestegjeld og tellingskretsens namn.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_1",
+        "data": {
+          "tellingskrets_nr": null,
+          "herred": null,
+          "prestegjeld": null,
+          "tellingskretsens_navn": null
+        },
+        "merknader": null
+      }
+    },
+    "side_2_3": {
+      "beskrivelse": "Dobbeltside 2+3 av Skjema 5 Kretsliste (herred): 'Fortløpende utdrag av Hus- og husholdningslistene' (1–100).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_2_3",
+        "data": {
+          "eiendomsnummer_type": "gards_og_bruksnr",
+          "rader": [
+            {
+              "hus_og_husholdningsliste_nr": null,
+              "gards_og_bruksnr": null,
+              "bosted_eller_beboer_navn": null,
+              "bosatt_pa_stedet": null,
+              "tilstede_natt_til_1_des": null
+            }
+          ],
+          "sum_bosatt_pa_stedet": null,
+          "sum_tilstede_natt_til_1_des": null
+        },
+        "merknader": null
+      }
+    },
+    "side_4": {
+      "beskrivelse": "Side 4 av Skjema 5 Kretsliste (herred): 1. Hussamlinger, 2. Øer, Oplysninger og anmerkninger, dato, ordfører-stad og underskrift.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_4",
+        "data": {
+          "hussamlinger": [
+            {
+              "stedets_navn": null,
+              "hus_og_husholdningslister_nr": null,
+              "fast_bosatt": null,
+              "tilstedevaerende": null
+            }
+          ],
+          "oer": [
+            {
+              "oens_navn": null,
+              "hus_og_husholdningslister_nr": null,
+              "fast_bosatt": null,
+              "tilstedevaerende": null
+            }
+          ],
+          "oplysninger_og_anmerkninger": null,
+          "dato": null,
+          "avgitt_til_ordforeren_i": null,
+          "tellerens_underskrift": null
+        },
+        "merknader": null
+      }
+    }
+  }
+}

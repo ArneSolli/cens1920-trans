@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "id": "08korrespondanse",
+    "niva": "08korrespondanse",
+    "omrade": "felles",
+    "skjemanr": null,
+    "skjemanavn": "Korrespondanse, brev og arkivnotat (valfri friteksttranskripsjon)",
+    "versjon": "2.0",
+    "fysiske_oppslag": ["standard"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Transkriber brevet eller notatet så ordrett som mogleg i feltet 'tekst', og lag eit kort samandrag på 1–2 setningar i 'sammendrag'.",
+    "Dersom brevet nemner spesielle reglar, manglande skjema, tal eller nummereringsavvik (t.d. husnummer, bruksnummer, understrekingar), list dei stikkordsmessig i 'refererer_til_skjema'.",
+    "Dersom biletet er heilt blankt eller berre eit digitalt skilleark/filmplakat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "standard": {
+      "beskrivelse": "Handskrive eller maskinskrive brev, merknad eller arkivnotat knytt til folketeljinga 1920.",
+      "output_mal": {
+        "sidetype": "korrespondanse",
+        "ekskluder": false,
+        "oppslag": "standard",
+        "data": {
+          "dokumenttype": null,
+          "mottaker": null,
+          "avsender": null,
+          "sted": null,
+          "dato": null,
+          "sammendrag": null,
+          "tekst": null,
+          "refererer_til_skjema": []
+        },
+        "merknader": null
+      }
+    }
+  }
+}

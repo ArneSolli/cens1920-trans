@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "id": "05personseddel_by",
+    "niva": "05personseddel",
+    "omrade": "by",
+    "skjemanr": 1,
+    "skjemanavn": "Personseddel (by)",
+    "versjon": "2.0",
+    "stotter_17ab": false,
+    "fysiske_oppslag": ["side_1", "side_2"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Bruk null for alle felt som ikkje er utfylte eller understreka. Ikkje set inn standardverdiar (som 'Statskirken' eller 'Norge') med mindre dei faktisk er understreka eller skrivne.",
+    "For avkryssing/understreking: vel den eksakte verdien som er understreka (eller står att etter overstryking av dei andre alternativa).",
+    "Gyldige val: kjonn='M'|'K', sivilstand='ugift'|'gift'|'enke'|'enkemann'|'separert'|'fraskilt', arbeidsevne='arbeidsdyktig'|'vesentlig_nedsatt'|'helt_arbeidsudyktig', ja/nei-felt=true|false|null.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "side_1": {
+      "beskrivelse": "Side 1 av Skjema 1 Personseddel (by): toppfelt + spørsmål 1–8.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_1",
+        "data": {
+          "personseddel_nr": null,
+          "by": null,
+          "tellingskrets_nr": null,
+          "husliste_nr": null,
+          "husholdningsliste_nr": null,
+          "q1_fullt_navn": null,
+          "q2_kjonn": null,
+          "q3_fodselsdag": null,
+          "q3_fodselsaar": null,
+          "q4_fodested": null,
+          "q5a_sivilstand": null,
+          "q5b_naar_gift": null,
+          "q5b_antall_barn_totalt": null,
+          "q5b_antall_barn_i_live": null,
+          "q6_levevei": null,
+          "q7a_arbeidsgiver": null,
+          "q7b_leiet_arbeidshjelp": null,
+          "q8_bierhverv": null
+        },
+        "merknader": null
+      }
+    },
+    "side_2": {
+      "beskrivelse": "Side 2 av Skjema 1 Personseddel (by): spørsmål 9–16b.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_2",
+        "data": {
+          "q9_forsorgers_hovederhverv": null,
+          "q10a_helse_tilstand": [],
+          "q10a_hjemstavnskommune": null,
+          "q10b_medfodt_eller_alder": null,
+          "q11_arbeidsevne": null,
+          "q12_statsborgerskap": null,
+          "q13_amerika_reist_aar": null,
+          "q13_amerika_hjemkommet_aar": null,
+          "q14_trossamfund": null,
+          "q15_stilling_i_husholdningen": null,
+          "q16a_fast_bosatt": null,
+          "q16a_hvor_bosatt": null,
+          "q16b_tilstede_natt_til_1_des": null,
+          "q16b_antagelig_oppholdssted": null
+        },
+        "merknader": null
+      }
+    }
+  }
+}

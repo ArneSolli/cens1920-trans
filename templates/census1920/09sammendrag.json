@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "id": "09sammendrag",
+    "niva": "09sammendrag",
+    "omrade": "felles",
+    "skjemanr": null,
+    "skjemanavn": "Sammendrag / kontrollstrimmel (felles for 1, 2 eller 4 kolonner, by og land)",
+    "versjon": "2.0",
+    "fysiske_oppslag": ["standard"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Originalarket kan vere klipt/skore til 1, 2 eller 4 kolonneblokker (side om side). Oppgi antall_kolonneblokker og les alle utfylte rader frå venstre til høgre.",
+    "Bruk kompakte feltnamn per rad: krets, husl, type ('detalj'|'sum'|'trp'), ja_ja_m, ja_ja_k, ja_nei_m, ja_nei_k, nei_ja_m, nei_ja_k. Utelat eller set null for tomme tal.",
+    "Legg oppsummeringsboksar nedst ('Tellingskrets | Hjemmehørende | Tilstedeværende') i kretssummer_bunn.",
+    "Legg ekstra korreksjonslinjer (+16/+4, 'Ialt bosatt i utl.') i korreksjoner.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "standard": {
+      "beskrivelse": "Kontrollstrimmel eller kontrollark for oppteljing (1, 2 eller 4 kolonneblokker).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "standard",
+        "data": {
+          "kommune_eller_herred": null,
+          "nummer_pa_topp": null,
+          "antall_kolonneblokker": null,
+          "rader": [
+            {
+              "krets": null,
+              "husl": null,
+              "type": "detalj",
+              "ja_ja_m": null,
+              "ja_ja_k": null,
+              "ja_nei_m": null,
+              "ja_nei_k": null,
+              "nei_ja_m": null,
+              "nei_ja_k": null
+            }
+          ],
+          "kretssummer_bunn": [
+            {
+              "krets": null,
+              "hjemme_m": null,
+              "hjemme_k": null,
+              "hjemme_tils": null,
+              "tilstede_m": null,
+              "tilstede_k": null,
+              "tilstede_tils": null,
+              "merknad": null
+            }
+          ],
+          "korreksjoner": []
+        },
+        "merknader": null
+      }
+    }
+  }
+}

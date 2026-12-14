@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "id": "01hovedliste_by",
+    "niva": "01hovedliste",
+    "omrade": "by",
+    "skjemanr": 6,
+    "skjemanavn": "Hovedliste (by)",
+    "versjon": "2.0",
+    "fysiske_oppslag": ["side_1", "side_2"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Bruk null for tomme felt. Ikkje gjett eller kopier dømeverdiar.",
+    "Dersom tal er overstroke og retta (t.d. 224 overstroke og retta til 220), oppgi den gjeldande/retta verdien i hovedfeltet og ta med den overstrokne verdien i merknad.",
+    "Dersom biletet er skilleark, filmplakat, blank side, arkivnotat eller korrespondanse, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "side_1": {
+      "beskrivelse": "Side 1 av Skjema 6 Hovedliste (by): bynamn og tabell 'Folketal i de enkelte tellingskretser' (krets 1–18).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_1",
+        "data": {
+          "by": null,
+          "tellingskretser": [
+            {
+              "krets_nr": null,
+              "navn_eller_grenser": null,
+              "tellerens_navn": null,
+              "fast_bosatt": null,
+              "tilstedevaerende": null,
+              "merknad": null
+            }
+          ],
+          "overfores_fast_bosatt": null,
+          "overfores_tilstedevaerende": null
+        },
+        "merknader": null
+      }
+    },
+    "side_2": {
+      "beskrivelse": "Side 2 av Skjema 6 Hovedliste (by): 'Folketal i byens forskjellige sogn', 'Oplysninger og anmerkninger', stad, dato og underskrift.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_2",
+        "data": {
+          "sogn": [
+            {
+              "sognets_navn": null,
+              "tellingskretsenes_nr": null,
+              "fast_bosatt": null,
+              "tilstedevaerende": null,
+              "merknad": null
+            }
+          ],
+          "oplysninger_og_anmerkninger": null,
+          "sted": null,
+          "dato": null,
+          "underskrift": null,
+          "tittel": null
+        },
+        "merknader": null
+      }
+    }
+  }
+}

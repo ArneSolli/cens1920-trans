@@ -1,0 +1,348 @@
+{
+  "description": "Kuratert referansesett av 1920-folketeljingsskjema for generering og testing av nye JSON-templates.",
+  "source_root": "/scan2/cens/daimg/1920/mini",
+  "rules": {
+    "by_rule": "Siste to siffer i 4-sifra kommunenummer er 01-09 (by). Elles 10-99 (land/herred).",
+    "nord_17ab_prefixes": [
+      "04",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "note_0431": "0431 Sollia (Hedmark) brukar standard land-personseddel utan 17a/17b, medan 2012 Alta (Finnmark) har 17a (Nasjonalitet) og 17b (Sprog i hjemmet).",
+    "missing_in_mini": []
+  },
+  "samples": [
+    {
+      "local": "by/01hovedliste/0204_s1_no-a1450-ft10101601271034.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/Hovedliste/no-a1450-ft10101601271034.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "01hovedliste",
+      "pages": "1",
+      "notes": "Skjema 6 Hovedliste by – Tellingskretser (1-18)"
+    },
+    {
+      "local": "by/01hovedliste/0204_s2_no-a1450-ft10101601271035.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/Hovedliste/no-a1450-ft10101601271035.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "01hovedliste",
+      "pages": "2",
+      "notes": "Skjema 6 Hovedliste by – Sogn + Oplysninger og anmerkninger + underskrift"
+    },
+    {
+      "local": "by/02kretsliste/0204_s1_no-a1450-ft10101601271036.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/Kretsliste/no-a1450-ft10101601271036.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "02kretsliste",
+      "pages": "1",
+      "notes": "Skjema 5 Kretsliste by – Framside"
+    },
+    {
+      "local": "by/02kretsliste/0204_s2_3_no-a1450-ft10101601271037.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/Kretsliste/no-a1450-ft10101601271037.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "02kretsliste",
+      "pages": "2+3",
+      "notes": "Skjema 5 Kretsliste by – Dobbeltside: Fortløpende utdrag av huslistene (4 blokker 1-100)"
+    },
+    {
+      "local": "by/02kretsliste/0204_s4_no-a1450-ft10101601271038.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/Kretsliste/no-a1450-ft10101601271038.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "02kretsliste",
+      "pages": "4",
+      "notes": "Skjema 5 Kretsliste by – Bakside (dato, magistrat, underskrift)"
+    },
+    {
+      "local": "by/03husliste/0204_s4_1_no-a1450-fs11217090406845.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/Huslister/no-a1450-fs11217090406845.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "03husliste",
+      "pages": "4+1",
+      "notes": "Skjema 3 Husliste by – A3-brett 4+1: B Forretningslokaler + C Bygningen | Framside"
+    },
+    {
+      "local": "by/03husliste/0204_s2_3_no-a1450-fs11217090406846.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/Huslister/no-a1450-fs11217090406846.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "03husliste",
+      "pages": "2+3",
+      "notes": "Skjema 3 Husliste by – A3-brett 2+3: A Beboelsesleiligheter og beboere + etasjetal"
+    },
+    {
+      "local": "by/04hushaldsliste/0202_s4_1_no-a1450-fs10171811849680.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0202/Husholdningslister/no-a1450-fs10171811849680.jpg",
+      "knr": "0202",
+      "area": "by",
+      "level": "04hushaldsliste",
+      "pages": "4+1",
+      "notes": "Skjema 2 Husholdningsliste by – A3-brett 4+1: Bihusholdning nr. 2 | Framside (frå 0202 sidan 0204/Husholdningslister er tom)"
+    },
+    {
+      "local": "by/04hushaldsliste/0202_s2_3_no-a1450-fs10171811849681.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0202/Husholdningslister/no-a1450-fs10171811849681.jpg",
+      "knr": "0202",
+      "area": "by",
+      "level": "04hushaldsliste",
+      "pages": "2+3",
+      "notes": "Skjema 2 Husholdningsliste by – A3-brett 2+3: Hovedhusholdning | Bihusholdning nr. 1"
+    },
+    {
+      "local": "by/05personseddel/0204_s1_no-a1450-fs10761728900001.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/personse/no-a1450-fs10761728900001.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "05personseddel",
+      "pages": "1",
+      "notes": "Skjema 1 Personseddel by – Side 1 (spm 1-8, Husliste nr. + Husholdningsliste nr.)"
+    },
+    {
+      "local": "by/05personseddel/0204_s2_no-a1450-fs10761728900002.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/personse/no-a1450-fs10761728900002.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "05personseddel",
+      "pages": "2",
+      "notes": "Skjema 1 Personseddel by – Side 2 (spm 9-16b)"
+    },
+    {
+      "local": "by/09sammendrag/0204_strimmel_no-a1450-ft10101601271033.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0204/Sammendrag/no-a1450-ft10101601271033.jpg",
+      "knr": "0204",
+      "area": "by",
+      "level": "09sammendrag",
+      "pages": "1",
+      "notes": "Sammendrag/kontrollstrimmel (1 kolonne)"
+    },
+    {
+      "local": "land/01hovedliste/0431_s1_no-a1450-fs10101705021234.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Hovedliste/no-a1450-fs10101705021234.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "01hovedliste",
+      "pages": "1",
+      "notes": "Skjema 6 Hovedliste herred – Side 1: Tellingskretser (1-14)"
+    },
+    {
+      "local": "land/01hovedliste/0431_s2_3_no-a1450-fs10101705021235.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Hovedliste/no-a1450-fs10101705021235.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "01hovedliste",
+      "pages": "2+3",
+      "notes": "Skjema 6 Hovedliste herred – Side 2+3: Tellingskretser 15-40 | Sogn + Andre inndelinger"
+    },
+    {
+      "local": "land/01hovedliste/0431_s4_no-a1450-fs10101705021236.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Hovedliste/no-a1450-fs10101705021236.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "01hovedliste",
+      "pages": "4",
+      "notes": "Skjema 6 Hovedliste herred – Side 4: Yderligere oplysninger + Tellingsstyret underskrifter"
+    },
+    {
+      "local": "land/01hovedliste/2012_s4_no-a1450-fs10131706080081.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/2012/Hovedliste/no-a1450-fs10131706080081.jpg",
+      "knr": "2012",
+      "area": "land",
+      "level": "01hovedliste",
+      "pages": "4",
+      "notes": "Skjema 6 Hovedliste herred – Side 4 med utfylt handskriven merknad (Alta)"
+    },
+    {
+      "local": "land/02kretsliste/0431_s1_no-a1450-fs10101705021237.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Kretslister/no-a1450-fs10101705021237.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "02kretsliste",
+      "pages": "1",
+      "notes": "Skjema 5 Kretsliste herred – Framside"
+    },
+    {
+      "local": "land/02kretsliste/0431_s2_3_no-a1450-fs10101705021238.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Kretslister/no-a1450-fs10101705021238.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "02kretsliste",
+      "pages": "2+3",
+      "notes": "Skjema 5 Kretsliste herred – Dobbeltside: Fortløpende utdrag av Hus- og husholdningslistene"
+    },
+    {
+      "local": "land/02kretsliste/2012_s4_no-a1450-fs10131706080084.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/2012/Kretslister/no-a1450-fs10131706080084.jpg",
+      "knr": "2012",
+      "area": "land",
+      "level": "02kretsliste",
+      "pages": "4",
+      "notes": "Skjema 5 Kretsliste herred – Side 4: 1. Hussamlinger (utfylt) + 2. Øer + merknad + underskrift"
+    },
+    {
+      "local": "land/04husoghushald/0431_s4_1_no-a1450-fs10171711152326.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Hus- og husholdningslister/no-a1450-fs10171711152326.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "04husoghushald",
+      "pages": "4+1",
+      "notes": "Skjema 4 Hus- og husholdningsliste herred – A3-brett 4+1: Husholdning 5 + Tilleggsopgave bygningar (utfylt) | Framside"
+    },
+    {
+      "local": "land/04husoghushald/0431_s2_3_no-a1450-fs10171711152327.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Hus- og husholdningslister/no-a1450-fs10171711152327.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "04husoghushald",
+      "pages": "2+3",
+      "notes": "Skjema 4 Hus- og husholdningsliste herred – A3-brett 2+3: Husholdning nr. 1-4 (utfylt 1-3)"
+    },
+    {
+      "local": "land/04husoghushald/2012_s4_1_matr_no-a1450-fs11217082900375.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/2012/Hus- og husholdningslister/no-a1450-fs11217082900375.jpg",
+      "knr": "2012",
+      "area": "land",
+      "level": "04husoghushald",
+      "pages": "4+1",
+      "notes": "Skjema 4 herred – Finnmark-variant med stempla matr.nr / løpenr over Gårds nr / Bruks nr"
+    },
+    {
+      "local": "land/05personseddel/0431_s1_no-a1450-fs10771817022921.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Personsedler/no-a1450-fs10771817022921.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "05personseddel",
+      "pages": "1",
+      "notes": "Skjema 1 Personseddel herred – Side 1 (spm 1-8, Gårds nr + Bruks nr)"
+    },
+    {
+      "local": "land/05personseddel/0431_s2_no-a1450-fs10771817022922.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Personsedler/no-a1450-fs10771817022922.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "05personseddel",
+      "pages": "2",
+      "notes": "Skjema 1 Personseddel herred standard – Side 2 (spm 9-16b, utan 17a/17b)"
+    },
+    {
+      "local": "land/05personseddel/2012_s1_nord_no-a1450-fs10151708868041.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/2012/Personsedler/no-a1450-fs10151708868041.jpg",
+      "knr": "2012",
+      "area": "land",
+      "level": "05personseddel",
+      "pages": "1",
+      "notes": "Skjema 1 Personseddel herred Nord-Norge – Side 1 (stempla matr nr / løpe nr)"
+    },
+    {
+      "local": "land/05personseddel/2012_s2_nord17_no-a1450-fs10151708868042.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/2012/Personsedler/no-a1450-fs10151708868042.jpg",
+      "knr": "2012",
+      "area": "land",
+      "level": "05personseddel",
+      "pages": "2",
+      "notes": "Skjema 1 Personseddel herred Nord-Norge – Side 2 MED spm 17a (Nasjonalitet) og 17b (Sprog i hjemmet)"
+    },
+    {
+      "local": "land/09sammendrag/0431_strimmel_no-a1450-fs10101705021231.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Sammendrag/no-a1450-fs10101705021231.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "09sammendrag",
+      "pages": "1",
+      "notes": "Sammendrag – 1-kolonne kretssamandrag"
+    },
+    {
+      "local": "land/09sammendrag/0431_ark_no-a1450-fs10101705021232.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Sammendrag/no-a1450-fs10101705021232.jpg",
+      "knr": "0431",
+      "area": "land",
+      "level": "09sammendrag",
+      "pages": "1",
+      "notes": "Sammendrag – 2-kolonne detaljert kontrollark per husliste + kretsboksar nedst"
+    },
+    {
+      "local": "land/09sammendrag/2012_strimmel_no-a1450-fs10131706080078.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/2012/Sammendrag/no-a1450-fs10131706080078.jpg",
+      "knr": "2012",
+      "area": "land",
+      "level": "09sammendrag",
+      "pages": "1",
+      "notes": "Sammendrag – Alta 9 kretsar med rettingar (+16/+4, -16/-4)"
+    },
+    {
+      "local": "felles/07skipsliste/2001_s1_URN_NBN_no-a1450-fs10101708292003.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/2001/Skipslister/URN_NBN_no-a1450-fs10101708292003.jpg",
+      "knr": "2001",
+      "area": "felles",
+      "level": "07skipsliste",
+      "pages": "1",
+      "notes": "Skjema 7 Skibsliste – Side 1 framside (M/S Plugg, Hammerfest)"
+    },
+    {
+      "local": "felles/07skipsliste/2001_s2_3_URN_NBN_no-a1450-fs10101708292004.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/2001/Skipslister/URN_NBN_no-a1450-fs10101708292004.jpg",
+      "knr": "2001",
+      "area": "felles",
+      "level": "07skipsliste",
+      "pages": "2+3",
+      "notes": "Skjema 7 Skibsliste – Side 2+3 dobbeltside (5 personar ombord + samandrag)"
+    },
+    {
+      "local": "felles/08korrespondanse/0603_brev_no-a1450-ft10101601281194.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0603/Korrespondanse/no-a1450-ft10101601281194.jpg",
+      "knr": "0603",
+      "area": "felles",
+      "level": "08korrespondanse",
+      "pages": "1",
+      "notes": "Korrespondanse – Handskrive brev frå Holmsbu 16. des. 1920 om utfordringar med husnummer og spm 11"
+    },
+    {
+      "local": "meta_skilleark/0431_skilleark_no-a1450-fs10171711152324.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Hus- og husholdningslister/no-a1450-fs10171711152324.jpg",
+      "knr": "0431",
+      "area": "meta",
+      "level": "skilleark",
+      "pages": "1",
+      "notes": "Digitalt skilleark ('TELLINGSKRETS 1')"
+    },
+    {
+      "local": "meta_skilleark/0431_blank_no-a1450-fs10171711152325.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/0431/Hus- og husholdningslister/no-a1450-fs10171711152325.jpg",
+      "knr": "0431",
+      "area": "meta",
+      "level": "blank",
+      "pages": "1",
+      "notes": "Blank bakside etter skilleark"
+    },
+    {
+      "local": "meta_skilleark/2012_arkivnotat_no-a1450-fs10151708868040.jpg",
+      "source": "/scan2/cens/daimg/1920/mini/2012/Personsedler/no-a1450-fs10151708868040.jpg",
+      "knr": "2012",
+      "area": "meta",
+      "level": "arkivnotat",
+      "pages": "1",
+      "notes": "Arkivnotat ('Ordnet 1978', oversikt over manglande skjema 4)"
+    },
+    {
+      "area": "land",
+      "knr": "1555",
+      "level": "05personseddel",
+      "pages": "1",
+      "local": "land/05personseddel/1555_s1_no-a1450-fs10761824217437.jpg"
+    },
+    {
+      "area": "land",
+      "knr": "1555",
+      "level": "05personseddel",
+      "pages": "2",
+      "local": "land/05personseddel/1555_s2_no-a1450-fs10761824217438.jpg"
+    }
+  ]
+}

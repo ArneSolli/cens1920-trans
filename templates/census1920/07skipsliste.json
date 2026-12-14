@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "id": "07skipsliste",
+    "niva": "07skipsliste",
+    "omrade": "felles",
+    "skjemanr": 7,
+    "skjemanavn": "Skibsliste (felles for by og land)",
+    "versjon": "2.0",
+    "fysiske_oppslag": ["side_1", "side_2_3"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Skjema 7 har to oppslag: side_1 (portrett framside med skipsdata, stad 1. desember 1920 og avlevering til tollkammer) og side_2_3 (dobbeltside med 9-kolonners personliste 1–20 + samandrag nedst).",
+    "På side 2+3: ta berre med utfylte personrader. Kolonne 7 (undersåttlig forhold) bruker ofte 'n'/'N' for norsk, kolonne 8 (trossamfund) bruker ofte 's'/'S' for statskirke – transkriber nøyaktig slik det står.",
+    "Bruk null for tomme felt og ikkje gjett verdiar.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "side_1": {
+      "beskrivelse": "Framside av Skjema 7 Skibsliste: skipsliste nr., skipsnamn, heimstad, drektigheit, førar, opphaldsstad 1. des. 1920 og avlevering til tollkammer.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_1",
+        "data": {
+          "skibsliste_nr": null,
+          "skibets_navn": null,
+          "hjemmehorende_i": null,
+          "drektighet_netto_regtonn": null,
+          "fort_av": null,
+          "hvor_var_skibet_1_des_1920": null,
+          "utfylt_av": null,
+          "avlevert_dato": null,
+          "avlevert_til": null,
+          "avlevert_sted": null
+        },
+        "merknader": null
+      }
+    },
+    "side_2_3": {
+      "beskrivelse": "Dobbeltside 2+3 av Skjema 7 Skibsliste: 'Fortegnelse over samtlige personer som var ombord på skibet 1 desember 1920' (kol 1–9, rader 1–20) + samandrag nedst.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_2_3",
+        "data": {
+          "personer": [
+            {
+              "person_nr": null,
+              "fullt_navn": null,
+              "ekteskapelig_stilling": null,
+              "livsstilling": null,
+              "fodselsdag": null,
+              "fodselsaar": null,
+              "fodested": null,
+              "bosted": null,
+              "undersattlig_forhold": null,
+              "trossamfund": null,
+              "amerika_reist_aar": null,
+              "amerika_hjemkommet_aar": null
+            }
+          ],
+          "sammendrag": {
+            "sjomenn_antall": null,
+            "andre_ombord_menn": null,
+            "andre_ombord_kvinner": null,
+            "ialt": null,
+            "dessuten_bodde_i_land": null
+          }
+        },
+        "merknader": null
+      }
+    }
+  }
+}
