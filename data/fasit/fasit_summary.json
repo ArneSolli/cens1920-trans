@@ -1,0 +1,32 @@
+{
+  "source_dir": "fasitg",
+  "out_dir": "data/fasit",
+  "fasit_sets": 27,
+  "fasit_pages": 54,
+  "municipalities": 9,
+  "validation_errors": 0,
+  "by_level": {
+    "01hovedliste": 5,
+    "02kretsliste": 9,
+    "03husliste": 4,
+    "04hushaldsliste": 4,
+    "04husoghushald": 4,
+    "05personseddel": 20,
+    "07skipsliste": 4,
+    "09sammendrag": 4
+  },
+  "by_template": {
+    "01hovedliste_by": 2,
+    "01hovedliste_land": 3,
+    "02kretsliste_by": 6,
+    "02kretsliste_land": 3,
+    "03husliste_by": 4,
+    "04hushaldsliste_by": 4,
+    "04husoghushald_land": 4,
+    "05personseddel_by": 12,
+    "05personseddel_land": 6,
+    "05personseddel_land_nord": 2,
+    "07skipsliste": 4,
+    "09sammendrag": 4
+  }
+}

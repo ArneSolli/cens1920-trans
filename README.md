@@ -51,7 +51,16 @@ Konverterer dei fire eksterne batchane til v2.0-malane i `tmp/batchX` (der `batc
 ./scripts/run_batch_merge.sh
 ```
 
-## 5. Køyring av testar
+## 5. Fasit-evaluering (CER, WER og feilstatistikk)
+
+`data/fasit/` inneheld 54 fysiske fasit-sider (konvertert frå `fasitg/` til v2.0-malane) på tvers av alle skjemavariantane:
+
+```bash
+# Evaluer ei køyring (votes.jsonl, consensus.jsonl, sams/ eller odta/1920/komm) mot fasiten
+python -m py_scripts.census1920 eval-fasit data/batch_runs/muni_ensemble/fylke_02/votes.jsonl
+```
+
+## 6. Køyring av testar
 
 ```bash
 python -m unittest discover -s tests -v

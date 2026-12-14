@@ -491,6 +491,12 @@ def build_parser() -> argparse.ArgumentParser:
         cmd_export_odta,
     )
     from py_scripts.census1920.ensemble import add_ensemble_arguments, cmd_ensemble
+    from py_scripts.census1920.fasit import (
+        add_convert_fasit_arguments,
+        add_eval_fasit_arguments,
+        cmd_convert_fasit,
+        cmd_eval_fasit,
+    )
     from py_scripts.census1920.merge_batches import add_merge_batches_arguments, cmd_merge_batches
     from py_scripts.census1920.parallel import add_compare_arguments, cmd_compare
 
@@ -584,6 +590,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     add_merge_batches_arguments(p_mb)
     p_mb.set_defaults(func=cmd_merge_batches)
+
+    p_cf = sub.add_parser(
+        "convert-fasit",
+        help="Konverter fasitg/ til v2.0-malar i data/fasit/.",
+    )
+    add_convert_fasit_arguments(p_cf)
+    p_cf.set_defaults(func=cmd_convert_fasit)
+
+    p_ef = sub.add_parser(
+        "eval-fasit",
+        help="Evaluer modellar, ensemble eller sams/odta mot fasiten med CER, WER og feilstatistikk.",
+    )
+    add_eval_fasit_arguments(p_ef)
+    p_ef.set_defaults(func=cmd_eval_fasit)
 
     return parser
 
