@@ -844,6 +844,22 @@ def _scalar_to_text(val: Any) -> str:
     return str(val).strip()
 
 
+def anls_score(ref_val: Any, hyp_val: Any, *, threshold: float = 0.5) -> float:
+    """Berekn ANLS (Average Normalized Levenshtein Similarity) i [0.0, 1.0] for eitt felt."""
+    r_s = "" if ref_val is None else str(ref_val).strip().lower()
+    h_s = "" if hyp_val is None else str(hyp_val).strip().lower()
+    if r_s == h_s:
+        return 1.0 if r_s else 0.0
+    if not r_s or not h_s:
+        return 0.0
+    max_len = max(len(r_s), len(h_s))
+    dist = levenshtein_distance(r_s, h_s)
+    nlsd = dist / max_len
+    if nlsd >= threshold:
+        return 0.0
+    return 1.0 - nlsd
+
+
 def _compare_structures(
     path: str,
     ref: Any,
@@ -890,10 +906,9 @@ def _compare_structures(
                 "hyp": hyp,
                 "exact": r_str == h_str,
                 "norm_match": r_str == h_str,
-                "char_edits": levenshtein_distance(r_str, h_str),
-                "ref_chars": len(r_str),
-                "word_edits": levenshtein_distance(r_str.split(), h_str.split()),
-                "ref_words": len(r_str.split()),
+                "anls": anls_score(r_str, h_str),
+                "has_ref": bool(r_str),
+                "has_hyp": bool(h_str),
             }
         )
         return
@@ -914,10 +929,9 @@ def _compare_structures(
             "hyp": hyp,
             "exact": r_txt == h_txt,
             "norm_match": r_norm == h_norm,
-            "char_edits": levenshtein_distance(r_txt, h_txt),
-            "ref_chars": len(r_txt),
-            "word_edits": levenshtein_distance(r_txt.split(), h_txt.split()),
-            "ref_words": len(r_txt.split()),
+            "anls": 1.0 if (r_norm == h_norm and r_norm is not None) else anls_score(r_norm, h_norm),
+            "has_ref": r_norm is not None,
+            "has_hyp": h_norm is not None,
         }
     )
 
@@ -972,11 +986,115 @@ def _load_prediction_records(
     return preds
 
 
+_CORE_PERSON_S1 = frozenset(
+    {
+        "personseddel_nr",
+        "by",
+        "herred",
+        "tellingskrets_nr",
+        "husliste_nr",
+        "husholdningsliste_nr",
+        "hus_og_husholdningsliste_nr",
+        "nummer_type",
+        "gards_eller_matr_nr",
+        "bruks_eller_lope_nr",
+        "q1_fullt_navn",
+        "q2_kjonn",
+        "q3_fodselsdag",
+        "q3_fodselsaar",
+        "q4_fodested",
+        "q5a_sivilstand",
+        "q6_levevei",
+    }
+)
+_CORE_PERSON_S2 = frozenset(
+    {
+        "q9_forsorgers_hovederhverv",
+        "q10a_helse_tilstand",
+        "q10a_hjemstavnskommune",
+        "q10b_medfodt_eller_alder",
+        "q11_arbeidsevne",
+        "q12_statsborgerskap",
+        "q14_trossamfund",
+        "q15_stilling_i_husholdningen",
+    }
+)
+_CORE_HUSHOLDN_S1 = frozenset(
+    {
+        "side_1.husliste_nr",
+        "side_1.leilighet_nr",
+        "side_1.by",
+        "side_1.tellingskrets_nr",
+        "side_1.gate_navn",
+        "side_1.gate_nr",
+        "side_1.bygningsdel",
+        "side_1.oppgang",
+        "side_1.etasje_kjeller_kvist",
+    }
+)
+_CORE_HUSOGHHL_S1 = frozenset(
+    {
+        "side_1.liste_nr",
+        "side_1.herred",
+        "side_1.tellingskrets_nr",
+        "side_1.gards_eller_matr_nr",
+        "side_1.bruks_eller_lope_nr",
+        "side_1.bostedets_navn",
+    }
+)
+_CORE_HUSOGHHL_HH1 = frozenset(
+    {
+        "husholdninger[].eier_eller_leieforhold",
+        "husholdninger[].antall_kjokkener",
+        "husholdninger[].almindelige_beboelsesvaerelser",
+        "husholdninger[].pikevaerelser_alkover",
+        "husholdninger[].sommerbeboelsesvaerelser",
+        "husholdninger[].ialt_beboelsesvaerelser",
+    }
+)
+
+
+def is_core_field(level: str, oppslag: str, path: str, base_field: str) -> bool:
+    """Returner True dersom feltet inngår i dei definerte kjernefelta for nivået."""
+    if level == "05personseddel":
+        if oppslag == "side_1":
+            return base_field in _CORE_PERSON_S1
+        if oppslag == "side_2":
+            return base_field in _CORE_PERSON_S2
+        return False
+    if level == "04hushaldsliste":
+        if oppslag == "oppslag_4_1":
+            return base_field in _CORE_HUSHOLDN_S1
+        if oppslag == "oppslag_2_3":
+            return base_field.startswith("hovedhusholdning.")
+        return False
+    if level == "03husliste":
+        if oppslag == "oppslag_4_1":
+            return base_field.startswith("side_1.") or base_field in {
+                "side_4.bygningen.plassering",
+                "side_4.bygningen.byggemateriale",
+                "side_4.bygningen.bygningstype",
+            }
+        return False
+    if level == "02kretsliste":
+        if oppslag == "side_2_3":
+            return base_field.startswith("rader[].")
+        return False
+    if level == "04husoghushald":
+        if oppslag == "oppslag_4_1":
+            return base_field in _CORE_HUSOGHHL_S1
+        if oppslag == "oppslag_2_3":
+            return path.startswith("husholdninger[0].") and base_field in _CORE_HUSOGHHL_HH1
+        return False
+    return True
+
+
 def evaluate_against_fasit(
     source_path: Path,
     fasit_path: Path,
     *,
     out_dir: Path | None = None,
+    core_fields: bool = False,
 ) -> dict[str, Any]:
     """Evaluer modellar/samrøyst/sams mot v2.0-fasit og berekn eksakt, normalisert, CER og WER."""
     t0 = time.monotonic()
@@ -996,10 +1114,10 @@ def evaluate_against_fasit(
             "fields": 0,
             "exact": 0,
             "norm_match": 0,
-            "char_edits": 0,
-            "ref_chars": 0,
-            "word_edits": 0,
-            "ref_words": 0,
+            "anls_sum": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
         }
     )
     by_level: dict[str, dict[str, Any]] = defaultdict(
@@ -1008,10 +1126,10 @@ def evaluate_against_fasit(
             "fields": 0,
             "exact": 0,
             "norm_match": 0,
-            "char_edits": 0,
-            "ref_chars": 0,
-            "word_edits": 0,
-            "ref_words": 0,
+            "anls_sum": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
         }
     )
     by_field: dict[tuple[str, str], dict[str, Any]] = defaultdict(
@@ -1019,8 +1137,7 @@ def evaluate_against_fasit(
             "count": 0,
             "exact": 0,
             "norm_match": 0,
-            "char_edits": 0,
-            "ref_chars": 0,
+            "anls_sum": 0.0,
             "examples": [],
         }
     )
@@ -1056,9 +1173,18 @@ def evaluate_against_fasit(
             )
         )
 
-        matched_pages += 1
         items: list[dict[str, Any]] = []
         _compare_structures("", frec["consensus_data"], hyp_data, items)
+        if core_fields:
+            items = [
+                it
+                for it in items
+                if is_core_field(frec["level"], frec["oppslag"], it["field_path"], it["base_field"])
+            ]
+            if not items:
+                continue
+
+        matched_pages += 1
 
         m_agg = by_model[model_label]
         l_agg = by_level[frec["level"]]
@@ -1066,22 +1192,24 @@ def evaluate_against_fasit(
         l_agg["pages"] += 1
 
         for it in items:
+            is_tp = bool(it["norm_match"] and it["has_ref"])
+            is_fp = bool(it["has_hyp"] and not it["norm_match"])
+            is_fn = bool(it["has_ref"] and not it["norm_match"])
             for agg in (m_agg, l_agg):
                 agg["fields"] += 1
                 agg["exact"] += 1 if it["exact"] else 0
                 agg["norm_match"] += 1 if it["norm_match"] else 0
-                agg["char_edits"] += it["char_edits"]
-                agg["ref_chars"] += it["ref_chars"]
-                agg["word_edits"] += it["word_edits"]
-                agg["ref_words"] += it["ref_words"]
+                agg["anls_sum"] += it["anls"]
+                agg["tp"] += 1 if is_tp else 0
+                agg["fp"] += 1 if is_fp else 0
+                agg["fn"] += 1 if is_fn else 0
 
             fk = (frec["level"], it["base_field"])
             fa = by_field[fk]
             fa["count"] += 1
             fa["exact"] += 1 if it["exact"] else 0
             fa["norm_match"] += 1 if it["norm_match"] else 0
-            fa["char_edits"] += it["char_edits"]
-            fa["ref_chars"] += it["ref_chars"]
+            fa["anls_sum"] += it["anls"]
 
             if not it["norm_match"]:
                 err_detail = {
@@ -1093,7 +1221,7 @@ def evaluate_against_fasit(
                     "field_path": it["field_path"],
                     "fasit": it["ref"],
                     "pred": it["hyp"],
-                    "char_edits": it["char_edits"],
+                    "anls": round(it["anls"], 4),
                 }
                 error_rows.append(err_detail)
                 if len(fa["examples"]) < 3:
@@ -1103,20 +1231,24 @@ def evaluate_against_fasit(
 
     def _finalize(d: dict[str, Any]) -> dict[str, Any]:
         f = max(1, d["fields"])
-        rc = max(1, d["ref_chars"])
-        rw = max(1, d["ref_words"])
+        tp, fp, fn = d["tp"], d["fp"], d["fn"]
+        prec = tp / (tp + fp) if (tp + fp) else 0.0
+        rec = tp / (tp + fn) if (tp + fn) else 0.0
+        f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
         return {
             "pages": d["pages"],
             "fields": d["fields"],
             "exact_rate": round(d["exact"] / f, 4),
             "norm_rate": round(d["norm_match"] / f, 4),
-            "cer": round(d["char_edits"] / rc, 4),
-            "wer": round(d["word_edits"] / rw, 4),
+            "anls": round(d["anls_sum"] / f, 4),
+            "precision": round(prec, 4),
+            "recall": round(rec, 4),
+            "f1": round(f1, 4),
         }
 
     model_rows = [
         {"model": m, **_finalize(agg)}
-        for m, agg in sorted(by_model.items(), key=lambda kv: -(kv[1]["norm_match"] / max(1, kv[1]["fields"])))
+        for m, agg in sorted(by_model.items(), key=lambda kv: -(kv[1]["anls_sum"] / max(1, kv[1]["fields"])))
     ]
     level_rows = [
         {"level": lv, **_finalize(agg)} for lv, agg in sorted(by_level.items())
@@ -1129,18 +1261,19 @@ def evaluate_against_fasit(
                 "field": fld,
                 "count": fa["count"],
                 "norm_rate": round(fa["norm_match"] / max(1, fa["count"]), 4),
-                "cer": round(fa["char_edits"] / max(1, fa["ref_chars"]), 4),
+                "anls": round(fa["anls_sum"] / max(1, fa["count"]), 4),
                 "examples": fa["examples"],
             }
             for (lv, fld), fa in by_field.items()
             if fa["count"] >= 2 and fa["norm_match"] < fa["count"]
         ],
-        key=lambda x: (x["norm_rate"], -x["count"]),
+        key=lambda x: (x["anls"], -x["count"]),
     )[:20]
 
     summary = {
         "source": str(source_path),
         "fasit": str(fasit_path),
+        "core_fields": core_fields,
         "fasit_pages_total": len(fasit_recs),
         "matched_evaluations": matched_pages,
         "unique_fasit_pages_matched": len({(r["fsid"], r["oppslag"]) for r in fasit_recs if any(_extract_fsid_from_pred(p) == r["fsid"] for p in preds)}),
@@ -1171,18 +1304,20 @@ def render_fasit_eval_markdown(summary: dict[str, Any]) -> str:
         "",
         f"- Kjelde: `{summary['source']}`",
         f"- Fasit: `{summary['fasit']}` ({summary['fasit_pages_total']} fysiske sider)",
+        f"- Modus: **{'Kjernefelt (--core-fields)' if summary.get('core_fields') else 'Alle felt'}**",
         f"- Treff mot fasit: **{summary['unique_fasit_pages_matched']}** unike sider (**{summary['matched_evaluations']}** side-evalueringar)",
         "",
         "## Per modell / kjelde",
         "",
-        "| Modell / kjelde | Sider | Felt | Eksakt treff | Normalisert treff | CER | WER |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Modell / kjelde | Sider | Felt | Eksakt treff | Normalisert treff | ANLS | Presisjon | Recall | F1 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m in summary["models"]:
         lines.append(
             f"| `{m['model']}` | {m['pages']} | {m['fields']} | "
             f"{m['exact_rate'] * 100:.1f}% | **{m['norm_rate'] * 100:.1f}%** | "
-            f"{m['cer'] * 100:.2f}% | {m['wer'] * 100:.2f}% |"
+            f"**{m['anls'] * 100:.1f}%** | {m['precision'] * 100:.1f}% | "
+            f"{m['recall'] * 100:.1f}% | **{m['f1'] * 100:.1f}%** |"
         )
 
     lines.extend(
@@ -1190,15 +1325,16 @@ def render_fasit_eval_markdown(summary: dict[str, Any]) -> str:
             "",
             "## Per skjemanivå",
             "",
-            "| Nivå | Evalueringar | Felt | Eksakt treff | Normalisert treff | CER | WER |",
-            "|---|---:|---:|---:|---:|---:|---:|",
+            "| Nivå | Evalueringar | Felt | Eksakt treff | Normalisert treff | ANLS | Presisjon | Recall | F1 |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
     for lv in summary["levels"]:
         lines.append(
             f"| `{lv['level']}` | {lv['pages']} | {lv['fields']} | "
             f"{lv['exact_rate'] * 100:.1f}% | **{lv['norm_rate'] * 100:.1f}%** | "
-            f"{lv['cer'] * 100:.2f}% | {lv['wer'] * 100:.2f}% |"
+            f"**{lv['anls'] * 100:.1f}%** | {lv['precision'] * 100:.1f}% | "
+            f"{lv['recall'] * 100:.1f}% | **{lv['f1'] * 100:.1f}%** |"
         )
 
     if summary["hardest_fields"]:
@@ -1207,7 +1343,7 @@ def render_fasit_eval_markdown(summary: dict[str, Any]) -> str:
                 "",
                 "## Felt med flest avvik (topp 15)",
                 "",
-                "| Nivå | Felt | Antal | Normalisert treff | CER | Døme (fasit vs pred) |",
+                "| Nivå | Felt | Antal | Normalisert treff | ANLS | Døme (fasit vs pred) |",
                 "|---|---|---:|---:|---:|---|",
             ]
         )
@@ -1216,7 +1352,7 @@ def render_fasit_eval_markdown(summary: dict[str, Any]) -> str:
             ex_s = f"`{ex.get('fasit')!r}` vs `{ex.get('pred')!r}`" if ex else "—"
             lines.append(
                 f"| `{hf['level']}` | `{hf['field']}` | {hf['count']} | "
-                f"{hf['norm_rate'] * 100:.1f}% | {hf['cer'] * 100:.1f}% | {ex_s} |"
+                f"{hf['norm_rate'] * 100:.1f}% | {hf['anls'] * 100:.1f}% | {ex_s} |"
             )
 
     return "\n".join(lines) + "\n"
@@ -1244,11 +1380,12 @@ def add_eval_fasit_arguments(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument("--fasit", type=Path, default=Path("data/fasit"), help="Fasit-mappe/fil (standard: data/fasit).")
     parser.add_argument("--out-dir", type=Path, default=None, help="Målmappe for rapport og feilstatistikk.")
+    parser.add_argument("--core-fields", action="store_true", help="Evaluer berre dei definerte kjernefelta per skjemanivå.")
 
 
 def cmd_eval_fasit(args: argparse.Namespace) -> int:
     out_dir = args.out_dir or (args.source if args.source.is_dir() else args.source.parent) / "fasit_eval"
-    summary = evaluate_against_fasit(args.source, args.fasit, out_dir=out_dir)
+    summary = evaluate_against_fasit(args.source, args.fasit, out_dir=out_dir, core_fields=args.core_fields)
     print("\n" + render_fasit_eval_markdown(summary))
     print(f"Rapport lagra til {out_dir / 'fasit_eval_report.md'} og {out_dir / 'fasit_eval_errors.jsonl'}")
     return 0

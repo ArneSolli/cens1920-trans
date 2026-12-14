@@ -10,6 +10,7 @@ from pathlib import Path
 from py_scripts.census1920.fasit import (
     convert_fasitg_to_v2,
     evaluate_against_fasit,
+    is_core_field,
     levenshtein_distance,
 )
 
@@ -109,11 +110,24 @@ class TestFasitModule(unittest.TestCase):
             self.assertEqual(ev["matched_evaluations"], 2)
             by_m = {m["model"]: m for m in ev["models"]}
             self.assertEqual(by_m["modell_A"]["norm_rate"], 1.0)
-            self.assertEqual(by_m["modell_A"]["cer"], 0.0)
+            self.assertEqual(by_m["modell_A"]["anls"], 1.0)
+            self.assertEqual(by_m["modell_A"]["f1"], 1.0)
             self.assertLess(by_m["modell_B"]["norm_rate"], 1.0)
-            self.assertGreater(by_m["modell_B"]["cer"], 0.0)
+            self.assertLess(by_m["modell_B"]["anls"], 1.0)
+            self.assertGreater(by_m["modell_B"]["anls"], 0.7)
             self.assertTrue((eval_dir / "fasit_eval_report.md").is_file())
             self.assertTrue((eval_dir / "fasit_eval_errors.jsonl").is_file())
+
+            # Kjernefelt skal hoppe over q7a_arbeidsgiver og q7b_leiet_arbeidshjelp
+            ev_core = evaluate_against_fasit(votes_path, fasit_dir, core_fields=True)
+            by_mc = {m["model"]: m for m in ev_core["models"]}
+            self.assertLess(by_mc["modell_A"]["fields"], by_m["modell_A"]["fields"])
+            self.assertTrue(is_core_field("05personseddel", "side_1", "q6_levevei", "q6_levevei"))
+            self.assertFalse(is_core_field("05personseddel", "side_1", "q7a_arbeidsgiver", "q7a_arbeidsgiver"))
+            self.assertTrue(is_core_field("02kretsliste", "side_2_3", "rader[0].husliste_nr", "rader[].husliste_nr"))
+            self.assertFalse(is_core_field("02kretsliste", "side_2_3", "sum_bosatt_pa_stedet", "sum_bosatt_pa_stedet"))
+            self.assertTrue(is_core_field("04husoghushald", "oppslag_2_3", "husholdninger[0].antall_kjokkener", "husholdninger[].antall_kjokkener"))
+            self.assertFalse(is_core_field("04husoghushald", "oppslag_2_3", "husholdninger[1].antall_kjokkener", "husholdninger[].antall_kjokkener"))
 
 
 if __name__ == "__main__":
