@@ -1,0 +1,490 @@
+{
+  "source": "/scan2/cens/odta/1920/sams",
+  "fasit": "data/fasit",
+  "core_fields": true,
+  "fasit_pages_total": 54,
+  "matched_evaluations": 30,
+  "unique_fasit_pages_matched": 32,
+  "elapsed_seconds": 37.06,
+  "models": [
+    {
+      "model": "consensus",
+      "pages": 30,
+      "fields": 239,
+      "exact_rate": 0.6234,
+      "norm_rate": 0.6444,
+      "anls": 0.7404,
+      "precision": 0.6814,
+      "recall": 0.6696,
+      "f1": 0.6754
+    }
+  ],
+  "levels": [
+    {
+      "level": "03husliste",
+      "pages": 2,
+      "fields": 18,
+      "exact_rate": 0.5,
+      "norm_rate": 0.5,
+      "anls": 0.5817,
+      "precision": 0.6429,
+      "recall": 0.5,
+      "f1": 0.5625
+    },
+    {
+      "level": "04hushaldsliste",
+      "pages": 4,
+      "fields": 32,
+      "exact_rate": 0.5625,
+      "norm_rate": 0.5938,
+      "anls": 0.6339,
+      "precision": 0.5938,
+      "recall": 0.8261,
+      "f1": 0.6909
+    },
+    {
+      "level": "04husoghushald",
+      "pages": 4,
+      "fields": 20,
+      "exact_rate": 0.8,
+      "norm_rate": 0.8,
+      "anls": 0.8,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8
+    },
+    {
+      "level": "05personseddel",
+      "pages": 20,
+      "fields": 169,
+      "exact_rate": 0.6272,
+      "norm_rate": 0.6509,
+      "anls": 0.7704,
+      "precision": 0.6875,
+      "recall": 0.6509,
+      "f1": 0.6687
+    }
+  ],
+  "hardest_fields": [
+    {
+      "level": "03husliste",
+      "field": "side_4.bygningen.plassering",
+      "count": 2,
+      "norm_rate": 0.0,
+      "anls": 0.0,
+      "examples": [
+        {
+          "fsid": "fs11217090406845",
+          "model": "consensus",
+          "fasit": "eneste, forgård",
+          "pred": "Eneste bygning på eiendommen, Forgård"
+        },
+        {
+          "fsid": "fs10171710020303",
+          "model": "consensus",
+          "fasit": "eneste",
+          "pred": null
+        }
+      ]
+    },
+    {
+      "level": "03husliste",
+      "field": "side_4.bygningen.bygningstype",
+      "count": 2,
+      "norm_rate": 0.0,
+      "anls": 0.0,
+      "examples": [
+        {
+          "fsid": "fs11217090406845",
+          "model": "consensus",
+          "fasit": "kun_bolig",
+          "pred": "Kun beboelseshus"
+        },
+        {
+          "fsid": "fs10171710020303",
+          "model": "consensus",
+          "fasit": "kun_bolig",
+          "pred": null
+        }
+      ]
+    },
+    {
+      "level": "04hushaldsliste",
+      "field": "hovedhusholdning.almindelige_vaerelser.etasjer",
+      "count": 2,
+      "norm_rate": 0.0,
+      "anls": 0.0,
+      "examples": [
+        {
+          "fsid": "fs11217090701548",
+          "model": "consensus",
+          "fasit": null,
+          "pred": "3"
+        },
+        {
+          "fsid": "fs10171711091367",
+          "model": "consensus",
+          "fasit": null,
+          "pred": "3"
+        }
+      ]
+    },
+    {
+      "level": "04hushaldsliste",
+      "field": "hovedhusholdning.ialt_beboelsesrum.etasjer",
+      "count": 2,
+      "norm_rate": 0.0,
+      "anls": 0.0,
+      "examples": [
+        {
+          "fsid": "fs11217090701548",
+          "model": "consensus",
+          "fasit": null,
+          "pred": "3"
+        },
+        {
+          "fsid": "fs10171711091367",
+          "model": "consensus",
+          "fasit": null,
+          "pred": "3"
+        }
+      ]
+    },
+    {
+      "level": "04husoghushald",
+      "field": "husholdninger[].eier_eller_leieforhold",
+      "count": 2,
+      "norm_rate": 0.0,
+      "anls": 0.0,
+      "examples": [
+        {
+          "fsid": "fs10171803320091",
+          "model": "consensus",
+          "fasit": "forpakter",
+          "pred": "forpakter gården, har føderåd, er i gård-eierens tjeneste"
+        },
+        {
+          "fsid": "fs10171806612527",
+          "model": "consensus",
+          "fasit": "eier",
+          "pred": "Eier gården"
+        }
+      ]
+    },
+    {
+      "level": "05personseddel",
+      "field": "herred",
+      "count": 4,
+      "norm_rate": 0.0,
+      "anls": 0.1944,
+      "examples": [
+        {
+          "fsid": "fs10771821101855",
+          "model": "consensus",
+          "fasit": "Tovdal",
+          "pred": "Tønsberg"
+        },
+        {
+          "fsid": "fs10761823604919",
+          "model": "consensus",
+          "fasit": "Eid, Møre",
+          "pred": "Rid, Nøre"
+        },
+        {
+          "fsid": "fs10761824217679",
+          "model": "consensus",
+          "fasit": "Grip",
+          "pred": "Gryg"
+        }
+      ]
+    },
+    {
+      "level": "05personseddel",
+      "field": "by",
+      "count": 6,
+      "norm_rate": 0.3333,
+      "anls": 0.3333,
+      "examples": [
+        {
+          "fsid": "fs10761730512157",
+          "model": "consensus",
+          "fasit": "Moss",
+          "pred": "Lørenskog"
+        },
+        {
+          "fsid": "fs10761729001087",
+          "model": "consensus",
+          "fasit": "L stedet Hvitsten",
+          "pred": "Løten"
+        },
+        {
+          "fsid": "fs10761728900015",
+          "model": "consensus",
+          "fasit": "Hølen",
+          "pred": "Holm"
+        }
+      ]
+    },
+    {
+      "level": "05personseddel",
+      "field": "q15_stilling_i_husholdningen",
+      "count": 10,
+      "norm_rate": 0.4,
+      "anls": 0.4,
+      "examples": [
+        {
+          "fsid": "fs10761730512158",
+          "model": "consensus",
+          "fasit": "losjerende",
+          "pred": null
+        },
+        {
+          "fsid": "fs10761729001088",
+          "model": "consensus",
+          "fasit": "losjerende (full)",
+          "pred": null
+        },
+        {
+          "fsid": "fs10761814422191",
+          "model": "consensus",
+          "fasit": "hovedperson",
+          "pred": null
+        }
+      ]
+    },
+    {
+      "level": "05personseddel",
+      "field": "q4_fodested",
+      "count": 10,
+      "norm_rate": 0.3,
+      "anls": 0.4653,
+      "examples": [
+        {
+          "fsid": "fs10761730512157",
+          "model": "consensus",
+          "fasit": "England",
+          "pred": "Engeland"
+        },
+        {
+          "fsid": "fs10761729001087",
+          "model": "consensus",
+          "fasit": "Frogn",
+          "pred": "Nøyn"
+        },
+        {
+          "fsid": "fs10771821101855",
+          "model": "consensus",
+          "fasit": "Tovdal",
+          "pred": "Tønsberg"
+        }
+      ]
+    },
+    {
+      "level": "05personseddel",
+      "field": "q11_arbeidsevne",
+      "count": 10,
+      "norm_rate": 0.5,
+      "anls": 0.5,
+      "examples": [
+        {
+          "fsid": "fs10761730512158",
+          "model": "consensus",
+          "fasit": "arbeidsdyktig",
+          "pred": null
+        },
+        {
+          "fsid": "fs10761814422191",
+          "model": "consensus",
+          "fasit": "arbeidsdyktig",
+          "pred": null
+        },
+        {
+          "fsid": "fs10761823604920",
+          "model": "consensus",
+          "fasit": "arbeidsdyktig",
+          "pred": null
+        }
+      ]
+    },
+    {
+      "level": "03husliste",
+      "field": "side_1.husliste_nr",
+      "count": 2,
+      "norm_rate": 0.5,
+      "anls": 0.5,
+      "examples": [
+        {
+          "fsid": "fs10171710020303",
+          "model": "consensus",
+          "fasit": 30,
+          "pred": "32"
+        }
+      ]
+    },
+    {
+      "level": "03husliste",
+      "field": "side_4.bygningen.byggemateriale",
+      "count": 2,
+      "norm_rate": 0.5,
+      "anls": 0.5,
+      "examples": [
+        {
+          "fsid": "fs10171710020303",
+          "model": "consensus",
+          "fasit": "trehus",
+          "pred": null
+        }
+      ]
+    },
+    {
+      "level": "04hushaldsliste",
+      "field": "side_1.leilighet_nr",
+      "count": 2,
+      "norm_rate": 0.5,
+      "anls": 0.5,
+      "examples": [
+        {
+          "fsid": "fs10171711091366",
+          "model": "consensus",
+          "fasit": null,
+          "pred": "1"
+        }
+      ]
+    },
+    {
+      "level": "04hushaldsliste",
+      "field": "side_1.by",
+      "count": 2,
+      "norm_rate": 0.5,
+      "anls": 0.5,
+      "examples": [
+        {
+          "fsid": "fs11217090701547",
+          "model": "consensus",
+          "fasit": "Hølen",
+          "pred": "Holm"
+        }
+      ]
+    },
+    {
+      "level": "04hushaldsliste",
+      "field": "hovedhusholdning.eier_eller_underpris",
+      "count": 2,
+      "norm_rate": 0.5,
+      "anls": 0.5,
+      "examples": [
+        {
+          "fsid": "fs11217090701548",
+          "model": "consensus",
+          "fasit": null,
+          "pred": "eier huset"
+        }
+      ]
+    },
+    {
+      "level": "04husoghushald",
+      "field": "side_1.herred",
+      "count": 2,
+      "norm_rate": 0.5,
+      "anls": 0.5,
+      "examples": [
+        {
+          "fsid": "fs10171803320090",
+          "model": "consensus",
+          "fasit": "Tovdals",
+          "pred": "Tandøis"
+        }
+      ]
+    },
+    {
+      "level": "04husoghushald",
+      "field": "side_1.tellingskrets_nr",
+      "count": 2,
+      "norm_rate": 0.5,
+      "anls": 0.5,
+      "examples": [
+        {
+          "fsid": "fs10171803320090",
+          "model": "consensus",
+          "fasit": 1,
+          "pred": "8"
+        }
+      ]
+    },
+    {
+      "level": "05personseddel",
+      "field": "hus_og_husholdningsliste_nr",
+      "count": 4,
+      "norm_rate": 0.5,
+      "anls": 0.6667,
+      "examples": [
+        {
+          "fsid": "fs10761823604919",
+          "model": "consensus",
+          "fasit": 7,
+          "pred": "4"
+        },
+        {
+          "fsid": "fs10761824217679",
+          "model": "consensus",
+          "fasit": 23,
+          "pred": "213"
+        }
+      ]
+    },
+    {
+      "level": "05personseddel",
+      "field": "q1_fullt_navn",
+      "count": 10,
+      "norm_rate": 0.2,
+      "anls": 0.6846,
+      "examples": [
+        {
+          "fsid": "fs10761730512157",
+          "model": "consensus",
+          "fasit": "Anny Scohttorne",
+          "pred": "Hans Scott-Hovde"
+        },
+        {
+          "fsid": "fs10761729001087",
+          "model": "consensus",
+          "fasit": "Emil Jakobsen",
+          "pred": "Oswald Jacobsen"
+        },
+        {
+          "fsid": "fs10761728900015",
+          "model": "consensus",
+          "fasit": "Arnold Röd",
+          "pred": "Arnold Reid"
+        }
+      ]
+    },
+    {
+      "level": "05personseddel",
+      "field": "personseddel_nr",
+      "count": 10,
+      "norm_rate": 0.7,
+      "anls": 0.7,
+      "examples": [
+        {
+          "fsid": "fs10761729001087",
+          "model": "consensus",
+          "fasit": 7,
+          "pred": "3"
+        },
+        {
+          "fsid": "fs10771821101855",
+          "model": "consensus",
+          "fasit": 3,
+          "pred": "263"
+        },
+        {
+          "fsid": "fs10761824217679",
+          "model": "consensus",
+          "fasit": 7,
+          "pred": "122"
+        }
+      ]
+    }
+  ]
+}

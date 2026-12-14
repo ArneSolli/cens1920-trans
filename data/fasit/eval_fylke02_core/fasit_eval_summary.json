@@ -1,0 +1,247 @@
+{
+  "source": "data/batch_runs/muni_ensemble/fylke_02/votes.jsonl",
+  "fasit": "data/fasit",
+  "core_fields": true,
+  "fasit_pages_total": 54,
+  "matched_evaluations": 6,
+  "unique_fasit_pages_matched": 5,
+  "elapsed_seconds": 0.05,
+  "models": [
+    {
+      "model": "kix__uib_glm-5.3-flash",
+      "pages": 2,
+      "fields": 231,
+      "exact_rate": 0.8225,
+      "norm_rate": 0.8225,
+      "anls": 0.8429,
+      "precision": 0.8225,
+      "recall": 0.8261,
+      "f1": 0.8243
+    },
+    {
+      "model": "ntnu__ntnu_Qwen_Qwen3.8-27B-FP8-instant",
+      "pages": 2,
+      "fields": 231,
+      "exact_rate": 0.7835,
+      "norm_rate": 0.7835,
+      "anls": 0.8351,
+      "precision": 0.7835,
+      "recall": 0.787,
+      "f1": 0.7852
+    },
+    {
+      "model": "ntnu__ntnu_moonshotai_Kimi-K2.6-instant",
+      "pages": 2,
+      "fields": 231,
+      "exact_rate": 0.5541,
+      "norm_rate": 0.5541,
+      "anls": 0.5702,
+      "precision": 0.5565,
+      "recall": 0.5565,
+      "f1": 0.5565
+    }
+  ],
+  "levels": [
+    {
+      "level": "01hovedliste",
+      "pages": 3,
+      "fields": 21,
+      "exact_rate": 0.6667,
+      "norm_rate": 0.6667,
+      "anls": 0.7048,
+      "precision": 0.6667,
+      "recall": 0.7778,
+      "f1": 0.7179
+    },
+    {
+      "level": "02kretsliste",
+      "pages": 3,
+      "fields": 672,
+      "exact_rate": 0.7217,
+      "norm_rate": 0.7217,
+      "anls": 0.7508,
+      "precision": 0.7228,
+      "recall": 0.7217,
+      "f1": 0.7223
+    }
+  ],
+  "hardest_fields": [
+    {
+      "level": "01hovedliste",
+      "field": "tellingskretser[].navn_eller_grenser",
+      "count": 3,
+      "norm_rate": 0.0,
+      "anls": 0.0,
+      "examples": [
+        {
+          "fsid": "ft10101601271034",
+          "model": "kix__uib_glm-5.3-flash",
+          "fasit": "Kun en kreds",
+          "pred": "Krik? en lens"
+        },
+        {
+          "fsid": "ft10101601271034",
+          "model": "ntnu__ntnu_Qwen_Qwen3.8-27B-FP8-instant",
+          "fasit": "Kun en kreds",
+          "pred": "Kølen og Ured"
+        },
+        {
+          "fsid": "ft10101601271034",
+          "model": "ntnu__ntnu_moonshotai_Kimi-K2.6-instant",
+          "fasit": "Kun en kreds",
+          "pred": "Hele byen"
+        }
+      ]
+    },
+    {
+      "level": "01hovedliste",
+      "field": "tellingskretser[].merknad",
+      "count": 3,
+      "norm_rate": 0.0,
+      "anls": 0.0,
+      "examples": [
+        {
+          "fsid": "ft10101601271034",
+          "model": "kix__uib_glm-5.3-flash",
+          "fasit": null,
+          "pred": "Fast bosatt: 224 overstreka og retta til 220"
+        },
+        {
+          "fsid": "ft10101601271034",
+          "model": "ntnu__ntnu_Qwen_Qwen3.8-27B-FP8-instant",
+          "fasit": null,
+          "pred": "fast_bosatt opprinnelig 224 overstreket og retta til 220"
+        },
+        {
+          "fsid": "ft10101601271034",
+          "model": "ntnu__ntnu_moonshotai_Kimi-K2.6-instant",
+          "fasit": null,
+          "pred": "Fast bosatt: 224 overstreket og rettet til 220"
+        }
+      ]
+    },
+    {
+      "level": "02kretsliste",
+      "field": "rader[].bydel_gate_eller_rode",
+      "count": 135,
+      "norm_rate": 0.0963,
+      "anls": 0.2213,
+      "examples": [
+        {
+          "fsid": "ft10101601271037",
+          "model": "kix__uib_glm-5.3-flash",
+          "fasit": "Kongens gt. nr. 1",
+          "pred": "Kongens gt."
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "kix__uib_glm-5.3-flash",
+          "fasit": "— „ —",
+          "pred": "Kongens gt."
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "kix__uib_glm-5.3-flash",
+          "fasit": "— „ —",
+          "pred": "Kongens gt."
+        }
+      ]
+    },
+    {
+      "level": "02kretsliste",
+      "field": "rader[].husets_matr_nr",
+      "count": 132,
+      "norm_rate": 0.7727,
+      "anls": 0.7929,
+      "examples": [
+        {
+          "fsid": "ft10101601271037",
+          "model": "kix__uib_glm-5.3-flash",
+          "fasit": "4b",
+          "pred": "44½"
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "kix__uib_glm-5.3-flash",
+          "fasit": "4a",
+          "pred": "44¼"
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "kix__uib_glm-5.3-flash",
+          "fasit": "43b",
+          "pred": "43½"
+        }
+      ]
+    },
+    {
+      "level": "02kretsliste",
+      "field": "rader[].bosatt_pa_stedet",
+      "count": 135,
+      "norm_rate": 0.8667,
+      "anls": 0.8667,
+      "examples": [
+        {
+          "fsid": "ft10101601271037",
+          "model": "ntnu__ntnu_moonshotai_Kimi-K2.6-instant",
+          "fasit": 9,
+          "pred": "135"
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "ntnu__ntnu_moonshotai_Kimi-K2.6-instant",
+          "fasit": 14,
+          "pred": "9"
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "ntnu__ntnu_moonshotai_Kimi-K2.6-instant",
+          "fasit": 3,
+          "pred": "14"
+        }
+      ]
+    },
+    {
+      "level": "02kretsliste",
+      "field": "rader[].tilstede_natt_til_1_des",
+      "count": 135,
+      "norm_rate": 0.8741,
+      "anls": 0.8741,
+      "examples": [
+        {
+          "fsid": "ft10101601271037",
+          "model": "ntnu__ntnu_moonshotai_Kimi-K2.6-instant",
+          "fasit": 9,
+          "pred": "132"
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "ntnu__ntnu_moonshotai_Kimi-K2.6-instant",
+          "fasit": 14,
+          "pred": "9"
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "ntnu__ntnu_moonshotai_Kimi-K2.6-instant",
+          "fasit": 3,
+          "pred": "14"
+        }
+      ]
+    },
+    {
+      "level": "01hovedliste",
+      "field": "by",
+      "count": 3,
+      "norm_rate": 0.6667,
+      "anls": 0.9333,
+      "examples": [
+        {
+          "fsid": "ft10101601271034",
+          "model": "ntnu__ntnu_Qwen_Qwen3.8-27B-FP8-instant",
+          "fasit": "Hølen",
+          "pred": "Kølen"
+        }
+      ]
+    }
+  ]
+}

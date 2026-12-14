@@ -1,0 +1,222 @@
+{
+  "source": "/scan2/cens/odta/1920/komm",
+  "fasit": "data/fasit",
+  "core_fields": true,
+  "fasit_pages_total": 54,
+  "matched_evaluations": 7,
+  "unique_fasit_pages_matched": 14,
+  "elapsed_seconds": 0.65,
+  "models": [
+    {
+      "model": "muni_ensemble",
+      "pages": 7,
+      "fields": 758,
+      "exact_rate": 0.748,
+      "norm_rate": 0.7493,
+      "anls": 0.8476,
+      "precision": 0.7563,
+      "recall": 0.7533,
+      "f1": 0.7548
+    }
+  ],
+  "levels": [
+    {
+      "level": "01hovedliste",
+      "pages": 4,
+      "fields": 26,
+      "exact_rate": 0.6538,
+      "norm_rate": 0.6538,
+      "anls": 0.7744,
+      "precision": 0.6538,
+      "recall": 0.7727,
+      "f1": 0.7083
+    },
+    {
+      "level": "02kretsliste",
+      "pages": 3,
+      "fields": 732,
+      "exact_rate": 0.7514,
+      "norm_rate": 0.7527,
+      "anls": 0.8502,
+      "precision": 0.76,
+      "recall": 0.7527,
+      "f1": 0.7563
+    }
+  ],
+  "hardest_fields": [
+    {
+      "level": "02kretsliste",
+      "field": "rader[].gards_og_bruksnr",
+      "count": 47,
+      "norm_rate": 0.0,
+      "anls": 0.0,
+      "examples": [
+        {
+          "fsid": "fs10131709051680",
+          "model": "muni_ensemble",
+          "fasit": "G30b1",
+          "pred": "Gbr.1"
+        },
+        {
+          "fsid": "fs10131709051680",
+          "model": "muni_ensemble",
+          "fasit": "— „ —",
+          "pred": "G36b1"
+        },
+        {
+          "fsid": "fs10131709051680",
+          "model": "muni_ensemble",
+          "fasit": "— „ —",
+          "pred": "G36b1"
+        }
+      ]
+    },
+    {
+      "level": "01hovedliste",
+      "field": "tellingskretser[].merknad",
+      "count": 2,
+      "norm_rate": 0.0,
+      "anls": 0.0,
+      "examples": [
+        {
+          "fsid": "ft10101601271034",
+          "model": "muni_ensemble",
+          "fasit": null,
+          "pred": "Fast bosatt: 224 overstreka og retta til 220"
+        },
+        {
+          "fsid": "fs10131709051676",
+          "model": "muni_ensemble",
+          "fasit": null,
+          "pred": "Tilstedeværende opphavleg 230, retta til 229"
+        }
+      ]
+    },
+    {
+      "level": "01hovedliste",
+      "field": "tellingskretser[].navn_eller_grenser",
+      "count": 2,
+      "norm_rate": 0.5,
+      "anls": 0.5,
+      "examples": [
+        {
+          "fsid": "ft10101601271034",
+          "model": "muni_ensemble",
+          "fasit": "Kun en kreds",
+          "pred": "Hele byen"
+        }
+      ]
+    },
+    {
+      "level": "02kretsliste",
+      "field": "rader[].bydel_gate_eller_rode",
+      "count": 100,
+      "norm_rate": 0.1,
+      "anls": 0.5572,
+      "examples": [
+        {
+          "fsid": "ft10101601271037",
+          "model": "muni_ensemble",
+          "fasit": "Kongens gt. nr. 1",
+          "pred": "Kongens gt."
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "muni_ensemble",
+          "fasit": "— „ —",
+          "pred": "Kongens gt."
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "muni_ensemble",
+          "fasit": "— „ —",
+          "pred": "Kongens gt."
+        }
+      ]
+    },
+    {
+      "level": "02kretsliste",
+      "field": "rader[].bosted_eller_beboer_navn",
+      "count": 47,
+      "norm_rate": 0.3617,
+      "anls": 0.8783,
+      "examples": [
+        {
+          "fsid": "fs10131709051680",
+          "model": "muni_ensemble",
+          "fasit": "Arnt Johanesen",
+          "pred": "Arnt Johannesen"
+        },
+        {
+          "fsid": "fs10131709051680",
+          "model": "muni_ensemble",
+          "fasit": "Edevard Arntsen",
+          "pred": "Edvard Knutsen"
+        },
+        {
+          "fsid": "fs10131709051680",
+          "model": "muni_ensemble",
+          "fasit": "Ane M. Olsdatter",
+          "pred": "Anneb Olsdatter"
+        }
+      ]
+    },
+    {
+      "level": "02kretsliste",
+      "field": "rader[].husets_matr_nr",
+      "count": 97,
+      "norm_rate": 0.866,
+      "anls": 0.8797,
+      "examples": [
+        {
+          "fsid": "ft10101601271037",
+          "model": "muni_ensemble",
+          "fasit": "4b",
+          "pred": "44½"
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "muni_ensemble",
+          "fasit": "4a",
+          "pred": "44"
+        },
+        {
+          "fsid": "ft10101601271037",
+          "model": "muni_ensemble",
+          "fasit": "43b",
+          "pred": "43"
+        }
+      ]
+    },
+    {
+      "level": "01hovedliste",
+      "field": "tellingskretser[].tellerens_navn",
+      "count": 2,
+      "norm_rate": 0.5,
+      "anls": 0.9583,
+      "examples": [
+        {
+          "fsid": "fs10131709051676",
+          "model": "muni_ensemble",
+          "fasit": "H. Henriksen",
+          "pred": "Y. Henriksen"
+        }
+      ]
+    },
+    {
+      "level": "02kretsliste",
+      "field": "rader[].bosatt_pa_stedet",
+      "count": 147,
+      "norm_rate": 0.9932,
+      "anls": 0.9932,
+      "examples": [
+        {
+          "fsid": "fs10131709051680",
+          "model": "muni_ensemble",
+          "fasit": 5,
+          "pred": 4
+        }
+      ]
+    }
+  ]
+}
