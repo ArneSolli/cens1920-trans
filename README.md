@@ -10,6 +10,9 @@ Verktøy for **skjemamalar (v2.0)**, **visuell forhåndsklassifisering**, **3-av
 ```bash
 # Valider alle 13 JSON-malane og sjekk referansebileta
 python -m py_scripts.census1920 validate
+
+# Generer nye v2.0 JSON-malar frå referansebileta via Google Gemini (til templates/newtemp1920/<vernr>/)
+./scripts/generate_templates.sh v2.0
 ```
 
 ## 2. Oppsett av miljø og API-nøklar
@@ -51,13 +54,16 @@ Konverterer dei fire eksterne batchane til v2.0-malane i `tmp/batchX` (der `batc
 ./scripts/run_batch_merge.sh
 ```
 
-## 5. Fasit-evaluering (CER, WER og feilstatistikk)
+## 5. Fasit-evaluering (ANLS, Presisjon/Recall/F1 og kjernefelt)
 
-`data/fasit/` inneheld 54 fysiske fasit-sider (konvertert frå `fasitg/` til v2.0-malane) på tvers av alle skjemavariantane:
+`data/fasit/` inneheld 54 fysiske fasit-sider (konvertert frå `fasitg/` til v2.0-malane) på tvers av alle skjemavariantane, og fungerer samtidig som **eksempel på utdata-formatet**:
+
+- `data/fasit/fasit.jsonl` og `data/fasit/by_knr/<knr>/<nivå>.jsonl` – eksempel på v2.0-strukturen per kommune og skjemanivå
+- `data/fasit/eval_sams_core/`, `data/fasit/eval_muni_core/` og `data/fasit/eval_fylke02_core/` – eksempel på ferdige evalueringsrapportar (`fasit_eval_report.md`, `fasit_eval_summary.json`, `fasit_eval_errors.jsonl`)
 
 ```bash
-# Evaluer ei køyring (votes.jsonl, consensus.jsonl, sams/ eller odta/1920/komm) mot fasiten
-python -m py_scripts.census1920 eval-fasit data/batch_runs/muni_ensemble/fylke_02/votes.jsonl
+# Evaluer kjernefelt (--core-fields) med ANLS og Presisjon/Recall/F1
+python -m py_scripts.census1920 eval-fasit data/batch_runs/muni_ensemble/fylke_02/votes.jsonl --core-fields
 ```
 
 ## 6. Køyring av testar
