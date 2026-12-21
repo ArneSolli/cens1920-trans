@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "id": "02kretsliste_by",
+    "niva": "02kretsliste",
+    "omrade": "by",
+    "skjemanr": 4,
+    "skjemanavn": "Kretsliste over folkemengden (by)",
+    "telling": 1930,
+    "versjon": "1.0",
+    "fysiske_oppslag": ["side_1", "side_2_3", "side_4"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Bruk null for tomme felt. Ikkje inkluder tomme tabellrader.",
+    "På side 2+3 står 'Utdrag av huslistene fra nr. 1 og utover' (2-spalta til 100). Les alle utfylte rader i stigande rekkjefølgje.",
+    "Når gjentakingsteikn ('— \" —' eller 'Do') blir brukt for gatenamn/bydel, løys det opp til den faktiske verdien frå rada over.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "side_1": {
+      "beskrivelse": "Framside av Skjema 4 Kretsliste (by): tellingskrets nr., by og kretsens namn eller grenser.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_1",
+        "data": {
+          "tellingskrets_nr": null,
+          "by": null,
+          "tellingskretsens_navn_eller_grenser": null
+        },
+        "merknader": null
+      }
+    },
+    "side_2_3": {
+      "beskrivelse": "Dobbeltside 2+3 av Skjema 4 Kretsliste (by): 'Utdrag av huslistene fra nr. 1 og utover' (1–100).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_2_3",
+        "data": {
+          "rader": [
+            {
+              "husliste_nr": null,
+              "bydel_gate_eller_rode": null,
+              "husets_matr_nr": null,
+              "fast_bosatt": null,
+              "tilstede_1_des_kl_0": null
+            }
+          ],
+          "sum_fast_bosatt": null,
+          "sum_tilstede_1_des_kl_0": null
+        },
+        "merknader": null
+      }
+    },
+    "side_4": {
+      "beskrivelse": "Bakside (side 4) av Skjema 4 Kretsliste (by): dato, borgermester/ordfører-stad og tellerens underskrift.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_4",
+        "data": {
+          "dato": null,
+          "avgitt_til_borgermester_ordforer_i": null,
+          "tellerens_underskrift": null
+        },
+        "merknader": null
+      }
+    }
+  }
+}

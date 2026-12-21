@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "id": "04hushaldsliste_by",
+    "niva": "04hushaldsliste",
+    "omrade": "by",
+    "skjemanr": 1,
+    "skjemanavn": "Husholdningsliste (by)",
+    "telling": 1930,
+    "versjon": "1.0",
+    "fysiske_oppslag": ["side_1", "side_2_3_4", "side_5"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Skjema 1 (1930) er 3-delt (6 sider): side 1 (framside), side 2–4 (innvendige sider med 25 rubrikkar for inntil 15 personar), side 5 (A. Boligopgave + B. Losjerande utan full kost), side 6 (Regler for utfylling).",
+    "Bruk null for alle tomme felt og ikkje inkluder tomme personrader. Ikkje gjett eller set inn standardverdiar.",
+    "Rubrikk 22–24 (formue, inntekt, skatteklasse) er påførte av likningsvesenet; transkriber òg 'ikke lignet' eller 'strøket' dersom det står.",
+    "Rubrikk 26–27 er lokale tillegg: kring Oslo finst spm. 26 (dagleg arbeid i Oslo), nordpå finst spm. 26 (rase) og spm. 27 (dagleg språk i heimen). Set desse til null dersom dei ikkje står på skjemaet.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "side_1": {
+      "beskrivelse": "Side 1 (framside) av Skjema 1 Husholdningsliste (by): identifikasjon, bygningsdel, etasje, tal på hushaldningar og samla personoppteljing.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_1",
+        "data": {
+          "husliste_nr": null,
+          "leilighet_nr": null,
+          "by": null,
+          "tellingskrets_nr": null,
+          "gate_nr": null,
+          "bygningsdel": null,
+          "etasje_kjeller_kvist": null,
+          "antall_saerskilte_husholdninger": null,
+          "bosatt_i_leiligheten": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null},
+          "tilstede_1_des_kl_0": {"mannkjonn": null, "kvinnekjonn": null, "ialt": null}
+        },
+        "merknader": null
+      }
+    },
+    "side_2_3_4": {
+      "beskrivelse": "Side 2–4 (innvendige sider) av Skjema 1 Husholdningsliste (by): personoppgåver (rubrikk 1–25, pluss ev. 26–27) for inntil 15 personar.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_2_3_4",
+        "data": {
+          "personer": [
+            {
+              "r1_husholdning_nr": null,
+              "r2_person_nr": null,
+              "r3_fullt_navn": null,
+              "r4_stilling_i_husholdningen": null,
+              "r5_6_kjonn": null,
+              "r7_bostatus": null,
+              "r8_bosted_eller_oppholdssted": null,
+              "r9_fodselsdato": null,
+              "r9_fodselsaar": null,
+              "r10_fodested": null,
+              "r11_sivilstand": null,
+              "r12_naar_gift": null,
+              "r13_antall_barn_fodt": null,
+              "r14_hovedyrke": null,
+              "r15_leiet_arbeidshjelp": null,
+              "r16_arbeidsgiver_eller_forsorger": null,
+              "r17_biyrke_eller_biinntekt": null,
+              "r18_arbeidslos_uker_1930": null,
+              "r19_lyte": null,
+              "r19_hjemstavnskommune": null,
+              "r20_statsborgerrett": null,
+              "r21_trossamfund": null,
+              "r22_antatt_formue": null,
+              "r23_antatt_inntekt": null,
+              "r24_skatteklasse": null,
+              "r25_merknad_eller_ekstra": null,
+              "r26_daglig_arbeid_oslo": null,
+              "r26_rase": null,
+              "r27_daglig_sprak": null
+            }
+          ]
+        },
+        "merknader": null
+      }
+    },
+    "side_5": {
+      "beskrivelse": "Side 5 av Skjema 1 Husholdningsliste (by): A. Boligopgave for hele leiligheten + B. Oplysninger om husholdning nr. 2, 3, osv. (losjerende uten full kost).",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_5",
+        "data": {
+          "boligopgave": {
+            "hovedpersonens_navn_og_hovedyrke": null,
+            "boligtype": null,
+            "eier_eller_leieforhold": null,
+            "antall_rum_ialt": null,
+            "antall_personer_ialt": null,
+            "kjokken": null,
+            "bad": null,
+            "hall": null
+          },
+          "losjerende_uten_full_kost": [
+            {
+              "husholdning_nr": null,
+              "antall_personer": null
+            }
+          ]
+        },
+        "merknader": null
+      }
+    }
+  }
+}

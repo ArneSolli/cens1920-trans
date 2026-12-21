@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "id": "06skibsliste",
+    "niva": "06skibsliste",
+    "omrade": "felles",
+    "skjemanr": 6,
+    "skjemanavn": "Skibsliste (felles for by og land)",
+    "telling": 1930,
+    "versjon": "1.0",
+    "fysiske_oppslag": ["side_1", "side_2_3"]
+  },
+  "prompt_reglar": [
+    "Returner KUN gyldig JSON utan tekst utanfor JSON-objektet.",
+    "Skjema 6 i 1930 har to oppslag: side_1 (framside med skipsdata, stad 1. desember 1930 og avlevering til tollkammer) og side_2_3 (dobbeltside med 15-kolonners personliste + samandrag nedst).",
+    "På side 2+3: ta berre med utfylte personrader. Transkriber forkortingar nøyaktig slik dei står.",
+    "Bruk null for tomme felt og ikkje gjett verdiar.",
+    "Dersom biletet er skilleark, filmplakat, blank side eller arkivnotat, set sidetype tilsvarande, ekskluder=true og data=null."
+  ],
+  "oppslag": {
+    "side_1": {
+      "beskrivelse": "Framside av Skjema 6 Skibsliste: skibsliste nr., skibets navn, hjemmehørende i, drektighet (netto registertonn), ført av, hvor var skibet 1. desember 1930, utfylt av og levert til tollkammer.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_1",
+        "data": {
+          "skibsliste_nr": null,
+          "skibets_navn": null,
+          "hjemmehorende_i": null,
+          "drektig_registertonn_netto": null,
+          "fort_av": null,
+          "hvor_var_skibet_1_des_1930": null,
+          "utfylt_av": null,
+          "levert_dato": null,
+          "levert_til": null
+        },
+        "merknader": null
+      }
+    },
+    "side_2_3": {
+      "beskrivelse": "Dobbeltside 2+3 av Skjema 6 Skibsliste: 'Fortegnelse over alle personer som var ombord på skibet 1 desember 1930' (kol. 1–15) + Sammendrag nedst.",
+      "output_mal": {
+        "sidetype": "skjema",
+        "ekskluder": false,
+        "oppslag": "side_2_3",
+        "data": {
+          "personer": [
+            {
+              "r1_person_nr": null,
+              "r2_fullt_navn": null,
+              "r3_4_kjonn": null,
+              "r5_fodselsdatum": null,
+              "r5_fodselsaar": null,
+              "r6_fodested": null,
+              "r7_ekteskapelig_stilling": null,
+              "r8_hovedyrke": null,
+              "r9_leiet_arbeidshjelp": null,
+              "r10_forsorgers_hovedyrke": null,
+              "r11_biyrke_eller_biinntekt": null,
+              "r12_bosted": null,
+              "r13_lyte": null,
+              "r13_hjemstavnskommune": null,
+              "r14_statsborgerrett": null,
+              "r15_trossamfund": null
+            }
+          ],
+          "sammendrag": {
+            "sjomenn_ialt": null,
+            "andre_ombord_menn": null,
+            "andre_ombord_kvinner": null,
+            "personer_ialt": null,
+            "dessuten_bodde_i_land_ialt": null
+          }
+        },
+        "merknader": null
+      }
+    }
+  }
+}
